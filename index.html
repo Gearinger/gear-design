@@ -1,0 +1,2217 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>设计规范 · Gear Design</title>
+<link rel="stylesheet" href="css/foundation.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/extended.css" />
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" aria-label="页面目录">
+    <button class="icon-btn sidebar__close" type="button" aria-label="关闭目录">
+      <span class="icon icon-i-x" aria-hidden="true"></span>
+    </button>
+
+    <div class="workspace">
+      <span class="workspace__mark" aria-hidden="true">GD</span>
+      <div>
+        <div class="workspace__name">Gear Design</div>
+        <div class="workspace__meta">v0.2 · 单页示例</div>
+      </div>
+    </div>
+
+    <nav class="nav-groups" id="toc-nav" aria-label="主导航">
+      <div class="menu-group is-open">
+        <button class="menu-group__head" type="button" aria-expanded="true">
+          <span class="icon icon-i-layers" aria-hidden="true"></span>
+          <span>设计规范</span>
+          <span class="icon icon-i-chevron-down icon--caret" aria-hidden="true"></span>
+        </button>
+        <div class="menu-group__body">
+          <p class="toc__label">本页目录</p>
+          <a class="toc__link" href="#foundations"><span class="icon icon-i-layers" aria-hidden="true"></span>基础规范</a>
+          <a class="toc__link" href="#interaction-design"><span class="icon icon-i-cursor" aria-hidden="true"></span>交互与动效</a>
+          <a class="toc__link" href="#spacing"><span class="icon icon-i-sliders" aria-hidden="true"></span>间距</a>
+          <a class="toc__link" href="#buttons"><span class="icon icon-i-button" aria-hidden="true"></span>按钮</a>
+          <a class="toc__link" href="#form"><span class="icon icon-i-form" aria-hidden="true"></span>输入与表单</a>
+          <a class="toc__link" href="#choice"><span class="icon icon-i-check-square" aria-hidden="true"></span>选择控件</a>
+          <a class="toc__link" href="#badges"><span class="icon icon-i-tag" aria-hidden="true"></span>徽章与状态</a>
+          <a class="toc__link" href="#alerts"><span class="icon icon-i-bell" aria-hidden="true"></span>提示与通知</a>
+          <a class="toc__link" href="#cards"><span class="icon icon-i-layers" aria-hidden="true"></span>卡片与列表</a>
+          <a class="toc__link" href="#table"><span class="icon icon-i-grid" aria-hidden="true"></span>数据表格</a>
+          <a class="toc__link" href="#avatars"><span class="icon icon-i-users" aria-hidden="true"></span>头像与成员</a>
+          <a class="toc__link" href="#states"><span class="icon icon-i-loader" aria-hidden="true"></span>空态、加载与错误</a>
+          <a class="toc__link" href="#overlay"><span class="icon icon-i-window" aria-hidden="true"></span>浮层与弹窗</a>
+          <a class="toc__link" href="#nav"><span class="icon icon-i-menu" aria-hidden="true"></span>标签页与导航</a>
+          <a class="toc__link" href="#data"><span class="icon icon-i-chart" aria-hidden="true"></span>数据展示</a>
+          <a class="toc__link" href="#feedback"><span class="icon icon-i-cursor" aria-hidden="true"></span>交互反馈</a>
+          <a class="toc__link" href="#form-extra"><span class="icon icon-i-sliders" aria-hidden="true"></span>表单补齐</a>
+          <a class="toc__link" href="#tree"><span class="icon icon-i-folder" aria-hidden="true"></span>树形与穿梭</a>
+          <a class="toc__link" href="#inbox"><span class="icon icon-i-inbox" aria-hidden="true"></span>通知中心</a>
+          <a class="toc__link" href="#code"><span class="icon icon-i-code" aria-hidden="true"></span>代码与快捷键</a>
+        </div>
+      </div>
+
+      <div class="menu-group is-open">
+        <button class="menu-group__head" type="button" aria-expanded="true">
+          <span class="icon icon-i-window" aria-hidden="true"></span>
+          <span>示例场景</span>
+          <span class="icon icon-i-chevron-down icon--caret" aria-hidden="true"></span>
+        </button>
+        <div class="menu-group__body">
+          <a class="menu-page" href="#/login"><span class="icon icon-i-form" aria-hidden="true"></span>注册和登录页</a>
+          <a class="menu-page" href="#/user-center"><span class="icon icon-i-users" aria-hidden="true"></span>用户中心页</a>
+          <a class="menu-page" href="#/user-admin"><span class="icon icon-i-grid" aria-hidden="true"></span>用户管理页</a>
+          <a class="menu-page" href="#/scheduler"><span class="icon icon-i-calendar" aria-hidden="true"></span>任务调度管理页</a>
+          <a class="menu-page" href="#/task-detail"><span class="icon icon-i-chart" aria-hidden="true"></span>任务详情及流程页</a>
+        </div>
+      </div>
+
+      <div class="menu-group is-open">
+        <button class="menu-group__head" type="button" aria-expanded="true">
+          <span class="icon icon-i-code" aria-hidden="true"></span>
+          <span>Skill</span>
+          <span class="icon icon-i-chevron-down icon--caret" aria-hidden="true"></span>
+        </button>
+        <div class="menu-group__body">
+          <a class="menu-page" href="#/skill"><span class="icon icon-i-archive" aria-hidden="true"></span>Gear Design Skill</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar__foot">
+      <span class="accent-chip" id="accent-label">
+        <span class="accent-chip__dot" aria-hidden="true"></span>
+        <span id="accent-text">主色：植物橙</span>
+      </span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">设计系统 <span aria-hidden="true">/</span> <strong id="crumb-current">设计规范</strong></div>
+      <div class="topbar__actions">
+        <button class="icon-btn toc-trigger" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="toc-nav">
+          <span class="icon icon-i-menu" aria-hidden="true"></span>
+        </button>
+        <button class="search" type="button" aria-label="搜索设计规范">
+          <span class="icon icon-i-search" aria-hidden="true"></span>
+          <span class="search__text">搜索</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <details class="theme-menu">
+          <summary class="icon-btn" aria-label="主题设置" title="主题设置">
+            <span class="icon icon-i-moon" aria-hidden="true"></span>
+          </summary>
+          <div class="menu theme-menu__panel" role="group" aria-label="外观">
+            <p class="menu__label">主题</p>
+            <button class="menu__item" type="button" aria-label="浅色主题" data-theme-option="light">浅色</button>
+            <button class="menu__item" type="button" aria-label="深色主题" data-theme-option="dark">深色</button>
+            <button class="menu__item" type="button" aria-label="跟随系统主题" data-theme-option="system">跟随系统</button>
+            <div class="menu__sep" role="separator"></div>
+            <p class="menu__label">主色</p>
+            <button class="menu__item menu__item--start" type="button" aria-label="植物橙主色" data-accent-option="orange">
+              <span class="swatch-dot swatch-dot--orange" aria-hidden="true"></span>植物橙
+            </button>
+            <button class="menu__item menu__item--start" type="button" aria-label="叶绿主色" data-accent-option="green">
+              <span class="swatch-dot swatch-dot--green" aria-hidden="true"></span>叶绿
+            </button>
+            <button class="menu__item menu__item--start" type="button" aria-label="湖蓝主色" data-accent-option="blue">
+              <span class="swatch-dot swatch-dot--blue" aria-hidden="true"></span>湖蓝
+            </button>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div class="page">
+      <p class="example-notice" role="note">示例场景中的数据和业务操作仅用于展示；接入真实产品时需实现对应功能。</p>
+      <section class="view is-active" data-view="overview">
+      <header>
+        <h1 class="page__title">设计规范</h1>
+        <p class="page__sub">左侧导航分组，右侧一页看完所有组件。主色为植物系橙，默认跟随系统外观；每个区块给出变体与状态，可直接照抄结构与类名。</p>
+      </header>
+
+      <section class="doc-section" id="foundations" aria-labelledby="foundations-title">
+        <div class="doc-section__head"><h2 class="doc-section__title" id="foundations-title">基础规范</h2><p class="doc-section__desc">设计变量是界面实现的共同来源；组件与页面应随主题、屏幕和用户偏好变化。</p></div>
+        <div class="demo-grid">
+          <div class="demo"><p class="demo__label">颜色与主题</p><ul class="spacing-guidelines"><li>使用 canvas、surface、panel 区分背景层级；正文使用 text、text-2 和 text-3。</li><li>brand 表示品牌与主要操作；success、warning、danger 表示语义状态，必须同时提供文字或图标。</li><li>亮色、暗色及三种主色均使用语义变量；文字、控件和焦点状态须在每种主题下验证对比度。</li></ul></div>
+          <div class="demo"><p class="demo__label">文字与排版</p><ul class="spacing-guidelines"><li>字阶为 11、12、13、14、16、20、22px，分别通过 --font-xs 至 --font-3xl 使用；正文基准为 13px。</li><li>页面标题使用 22px，主要区块标题和强调数字使用 20px；辅助信息使用 11–12px。保持标题层级，长文本允许换行。</li><li>代码使用等宽字体，表格数值使用等宽数字并右对齐；不要仅通过字号或颜色表达状态。</li></ul></div>
+          <div class="demo"><p class="demo__label">形状与层级</p><ul class="spacing-guidelines"><li>圆角使用 --radius-sm/md/lg/xl（4/6/8/12px）；控件一般使用 md，卡片使用 lg。</li><li>卡片以 1px 边框区分层级，可使用轻微内高光；菜单、弹窗等浮层使用阴影表达悬浮。</li><li>控件小、中、大高度为 28、32、36px；触屏场景应提供足够的点击区域。</li></ul></div>
+          <div class="demo"><p class="demo__label">响应式与动效</p><ul class="spacing-guidelines"><li>宽度不超过 960px 时侧栏变为抽屉，表单和示例网格变为单列，页面水平边距为 16px。</li><li>宽度不超过 640px 时统计区单列，标签和步骤可横向滚动；表格保留可键盘操作的横向滚动容器，并提示可横向查看内容。</li><li>常规反馈使用 100ms 或 150ms 及统一缓动；遵循系统减少动态效果设置，避免依赖动效传达信息。</li></ul></div>
+          <div class="demo"><p class="demo__label">无障碍与文案</p><ul class="spacing-guidelines"><li>所有操作提供可访问名称、清晰焦点及键盘操作；页面切换后焦点移到新页面标题，主题切换应通报选中状态并在关闭后恢复焦点。图标仅作装饰时隐藏于辅助技术。</li><li>表单使用真实标签，错误说明原因与处理方式并关联输入框；加载、空态、错误状态提供明确反馈。</li><li>确认操作说明后果，时间和数字使用一致格式；内容变化时避免只依赖颜色或动画。</li></ul></div>
+          <div class="demo"><p class="demo__label">页面组合</p><ul class="spacing-guidelines"><li>页面由标题与操作区、筛选或统计区、内容区组成；同级内容区块间距为 24px，四项统计优先均分排列。</li><li>每页优先突出一个主要操作，表格行操作使用次级或文字按钮；表单项之间使用 16px 间距。</li><li>页面需覆盖加载、空数据、错误及窄屏状态；示例内容接入业务前应替换并验证。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="interaction-design" aria-labelledby="interaction-design-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="interaction-design-title">交互与动效</h2>
+          <p class="doc-section__desc">动效用于解释状态变化、反馈操作和维持空间关系。所有信息在动画停止时仍然可见、可理解。</p>
+        </div>
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">交互状态</p>
+            <ul class="spacing-guidelines">
+              <li>默认态表明可操作；悬停态提供轻微颜色变化，不依赖悬停才能完成操作。</li>
+              <li>键盘焦点始终可见；按下、选中、加载和禁用状态应有清楚区别，并同步对应语义。</li>
+              <li>提交后及时反馈结果；耗时操作显示进度或加载状态，失败时保留输入并提供恢复方法。</li>
+              <li>破坏性操作先说明影响并要求确认；弹窗打开时转移焦点，关闭后恢复到触发位置；需要输入确认内容时，匹配前禁用确认操作。</li>
+            </ul>
+          </div>
+          <div class="demo">
+            <p class="demo__label">时长与节奏</p>
+            <ul class="spacing-guidelines">
+              <li><code>--duration-fast</code>（100ms）：按钮、链接、边框及悬停反馈。</li>
+              <li><code>--duration-base</code>（150ms）：开关、进度和展开指示等状态变化。</li>
+              <li>通知进入约 160ms；抽屉进入约 180ms。组件使用 <code>--ease</code>，加载旋转使用线性节奏。</li>
+              <li>优先使用透明度和位移表达过渡；持续动画只用于加载等确有必要的状态，不自动触发干扰性动画。</li>
+            </ul>
+          </div>
+          <div class="demo">
+            <p class="demo__label">亲自体验</p>
+            <div class="demo__body motion-demo">
+              <button class="btn btn--secondary" type="button">悬停或用 Tab 聚焦</button>
+              <label class="switch"><input type="checkbox" role="switch" aria-label="动效示例开关"><span class="switch__track" aria-hidden="true"></span><span>切换状态</span></label>
+            </div>
+            <p class="motion-demo__hint">悬停、键盘聚焦与切换开关可观察不同反馈。按钮仅展示状态。</p>
+          </div>
+          <div class="demo">
+            <p class="demo__label">减少动态效果</p>
+            <ul class="spacing-guidelines">
+              <li>遵循系统的“减少动态效果”设置，将过渡与动画缩短为近乎即时，停止重复运动。</li>
+              <li>状态变化不能只靠位移、颜色或动画表达；加载需有文字或可访问名称。</li>
+              <li>键盘、触屏和鼠标用户应获得一致结果；测试打开、关闭、快速重复操作及焦点回归。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="spacing" aria-labelledby="spacing-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="spacing-title">间距</h2>
+          <p class="doc-section__desc">使用 4px 为基础的间距尺度，通过 CSS 变量保持组件与页面的节奏一致。</p>
+        </div>
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">间距尺度</p>
+            <div class="spacing-scale">
+              <div class="spacing-scale__row"><code>--space-1</code><span class="spacing-scale__bar" style="width: var(--space-1)" aria-hidden="true"></span><span>4px</span></div>
+              <div class="spacing-scale__row"><code>--space-2</code><span class="spacing-scale__bar" style="width: var(--space-2)" aria-hidden="true"></span><span>8px</span></div>
+              <div class="spacing-scale__row"><code>--space-3</code><span class="spacing-scale__bar" style="width: var(--space-3)" aria-hidden="true"></span><span>12px</span></div>
+              <div class="spacing-scale__row"><code>--space-4</code><span class="spacing-scale__bar" style="width: var(--space-4)" aria-hidden="true"></span><span>16px</span></div>
+              <div class="spacing-scale__row"><code>--space-5</code><span class="spacing-scale__bar" style="width: var(--space-5)" aria-hidden="true"></span><span>20px</span></div>
+              <div class="spacing-scale__row"><code>--space-6</code><span class="spacing-scale__bar" style="width: var(--space-6)" aria-hidden="true"></span><span>24px</span></div>
+              <div class="spacing-scale__row"><code>--space-8</code><span class="spacing-scale__bar" style="width: var(--space-8)" aria-hidden="true"></span><span>32px</span></div>
+              <div class="spacing-scale__row"><code>--space-10</code><span class="spacing-scale__bar" style="width: var(--space-10)" aria-hidden="true"></span><span>40px</span></div>
+              <div class="spacing-scale__row"><code>--space-12</code><span class="spacing-scale__bar" style="width: var(--space-12)" aria-hidden="true"></span><span>48px</span></div>
+            </div>
+          </div>
+          <div class="demo">
+            <p class="demo__label">使用规则</p>
+            <ul class="spacing-guidelines">
+              <li>紧密关联的图标与文字、标签与说明使用 4–8px。</li>
+              <li>同一组件内的控件和表单项使用 12–16px；卡片内边距通常使用 16–24px。</li>
+              <li>页面中相邻的卡片、统计区和内容区块使用 24px；标题与内容之间保持相同间距。</li>
+              <li>主要章节使用 32–48px 区分；窄屏可缩小页面外边距，保留清晰的区块层级。</li>
+              <li>优先由父容器通过 gap 管理同级间距，避免相邻元素重复设置外边距。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 按钮 -->
+      <section class="doc-section" id="buttons" aria-labelledby="buttons-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="buttons-title"><span class="doc-section__num">01</span>按钮</h2>
+          <p class="doc-section__desc">每屏只允许一个主按钮；危险操作使用 danger 变体并加二次确认；加载中同时禁用点击并给出 aria-busy。图标 + 文字的按钮把文案放进 .btn__label，外层 .btn-bar 窄于 380px 时自动收成方形图标按钮，按钮本身始终保留 aria-label。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo demo--wide">
+            <p class="demo__label">常用图标 · 按钮文字前使用</p>
+            <div class="icon-list">
+              <span class="icon-item"><span class="icon icon-i-check" aria-hidden="true"></span>勾选 / 保存</span>
+              <span class="icon-item"><span class="icon icon-i-x" aria-hidden="true"></span>关闭 / 取消</span>
+              <span class="icon-item"><span class="icon icon-i-plus" aria-hidden="true"></span>新建</span>
+              <span class="icon-item"><span class="icon icon-i-search" aria-hidden="true"></span>搜索</span>
+              <span class="icon-item"><span class="icon icon-i-download" aria-hidden="true"></span>下载</span>
+              <span class="icon-item"><span class="icon icon-i-copy" aria-hidden="true"></span>复制</span>
+              <span class="icon-item"><span class="icon icon-i-archive" aria-hidden="true"></span>归档</span>
+              <span class="icon-item"><span class="icon icon-i-trash" aria-hidden="true"></span>删除</span>
+              <span class="icon-item"><span class="icon icon-i-bell" aria-hidden="true"></span>通知</span>
+              <span class="icon-item"><span class="icon icon-i-more" aria-hidden="true"></span>更多</span>
+              <span class="icon-item"><span class="icon icon-i-folder" aria-hidden="true"></span>文件夹</span>
+              <span class="icon-item"><span class="icon icon-i-users" aria-hidden="true"></span>成员</span>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">变体</p>
+            <div class="demo__body btn-bar">
+              <button class="btn btn--primary" type="button" aria-label="保存更改" title="保存更改">
+                <span class="icon icon-i-check" aria-hidden="true"></span><span class="btn__label">保存更改</span>
+              </button>
+              <button class="btn btn--secondary" type="button" aria-label="取消" title="取消">
+                <span class="icon icon-i-x" aria-hidden="true"></span><span class="btn__label">取消</span>
+              </button>
+              <button class="btn btn--ghost" type="button" aria-label="导出" title="导出">
+                <span class="icon icon-i-download" aria-hidden="true"></span><span class="btn__label">导出</span>
+              </button>
+              <button class="btn btn--danger" type="button" aria-label="删除项目" title="删除项目">
+                <span class="icon icon-i-trash" aria-hidden="true"></span><span class="btn__label">删除项目</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">尺寸</p>
+            <div class="demo__body">
+              <button class="btn btn--primary btn--sm" type="button">小号</button>
+              <button class="btn btn--primary" type="button">默认</button>
+              <button class="btn btn--primary btn--lg" type="button">大号</button>
+              <button class="btn btn--secondary btn--icon" type="button" aria-label="更多操作">
+                <span class="icon icon-i-more" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">状态</p>
+            <div class="demo__body">
+              <button class="btn btn--primary" type="button" aria-busy="true" disabled><span class="btn__spinner" aria-hidden="true"></span>保存中</button>
+              <button class="btn btn--primary" type="button" disabled>已禁用</button>
+              <button class="btn btn--secondary" type="button" disabled>已禁用</button>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">分段控件</p>
+            <div class="demo__body">
+              <div class="segmented" role="group" aria-label="视图切换">
+                <button class="btn" type="button" aria-pressed="true">列表</button>
+                <button class="btn" type="button" aria-pressed="false">看板</button>
+                <button class="btn" type="button" aria-pressed="false">日历</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 表单 -->
+      <section class="doc-section" id="form" aria-labelledby="form-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="form-title"><span class="doc-section__num">02</span>输入与表单</h2>
+          <p class="doc-section__desc">标签必须真实存在，不用 placeholder 代替；错误要同时给文案、aria-invalid 与 aria-describedby。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">基础字段</p>
+            <div class="demo__body demo__body--col">
+              <div class="field">
+                <label class="field__label" for="demo-search">搜索</label>
+                <div class="input-wrap">
+                  <span class="icon input-wrap__icon icon-i-search" aria-hidden="true"></span>
+                  <input class="input input--with-icon" id="demo-search" type="search" placeholder="输入项目名或编号" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="demo-name">项目名称</label>
+                <input class="input" id="demo-name" type="text" placeholder="例如：秋季新品页" />
+                <p class="field__hint">显示在列表与通知里，可随时修改</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="demo-select">所属团队</label>
+                <div class="select-wrap">
+                  <select class="select" id="demo-select">
+                    <option>设计团队</option>
+                    <option>前端团队</option>
+                    <option>增长团队</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="demo-desc">描述</label>
+                <textarea class="textarea" id="demo-desc" placeholder="补充背景与验收标准"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">校验与禁用</p>
+            <div class="demo__body demo__body--col">
+              <div class="field">
+                <label class="field__label" for="demo-email">邮箱<span class="field__req" aria-hidden="true"> *</span></label>
+                <input class="input" id="demo-email" type="email" value="name@" aria-invalid="true" aria-describedby="demo-email-error" />
+                <p class="field__error" id="demo-email-error"><span aria-hidden="true">!</span>请输入有效的邮箱地址</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="demo-disabled">只读标识</label>
+                <input class="input" id="demo-disabled" type="text" value="PRJ-2048" disabled />
+                <p class="field__hint">由系统生成，不可编辑</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 选择控件 -->
+      <section class="doc-section" id="choice" aria-labelledby="choice-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="choice-title"><span class="doc-section__num">03</span>选择控件</h2>
+          <p class="doc-section__desc">复选框用于多选、单选组用于互斥、开关用于即时生效的设置。整行可点击，不要只让 15px 的方框可点。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">复选框与单选</p>
+            <div class="demo__body demo__body--col">
+              <div class="check">
+                <input class="check__control" type="checkbox" id="chk-1" checked />
+                <span class="check__text">
+                  <label class="check__label" for="chk-1">同步到默认分支</label>
+                  <span class="check__hint">合并后自动部署到生产</span>
+                </span>
+              </div>
+              <div class="check">
+                <input class="check__control" type="checkbox" id="chk-2" />
+                <span class="check__text"><label class="check__label" for="chk-2">生成变更记录</label></span>
+              </div>
+              <div class="check">
+                <input class="check__control" type="checkbox" id="chk-3" disabled />
+                <span class="check__text"><label class="check__label" for="chk-3">需要管理员权限</label></span>
+              </div>
+
+              <div class="demo__row" role="radiogroup" aria-label="发布范围">
+                <div class="check">
+                  <input class="check__control" type="radio" name="scope" id="scope-1" checked />
+                  <span class="check__text"><label class="check__label" for="scope-1">全部用户</label></span>
+                </div>
+                <div class="check">
+                  <input class="check__control" type="radio" name="scope" id="scope-2" />
+                  <span class="check__text"><label class="check__label" for="scope-2">灰度 10%</label></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">开关</p>
+            <div class="demo__body demo__body--col">
+              <label class="switch">
+                <input type="checkbox" role="switch" checked />
+                <span class="switch__track" aria-hidden="true"></span>
+                <span class="check__text">
+                  <span class="check__label">启用自动保存</span>
+                  <span class="check__hint">修改后 2 秒写入草稿</span>
+                </span>
+              </label>
+
+              <label class="switch">
+                <input type="checkbox" role="switch" />
+                <span class="switch__track" aria-hidden="true"></span>
+                <span class="check__text">
+                  <span class="check__label">邮件通知</span>
+                  <span class="check__hint">评论与指派时提醒</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 徽章 -->
+      <section class="doc-section" id="badges" aria-labelledby="badges-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="badges-title"><span class="doc-section__num">04</span>徽章与状态</h2>
+          <p class="doc-section__desc">徽章只承载 2–4 个字的状态词，状态不能只靠颜色，必须同时有文字。徽章不可点击。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">状态徽章</p>
+            <div class="demo__body">
+              <span class="badge">草稿</span>
+              <span class="badge badge--brand badge--dot">进行中</span>
+              <span class="badge badge--success badge--dot">已发布</span>
+              <span class="badge badge--warning badge--dot">待审核</span>
+              <span class="badge badge--danger badge--dot">已阻塞</span>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">计数与快捷键</p>
+            <div class="demo__body">
+              <span class="badge badge--brand">P0</span>
+              <span class="count">12</span>
+              <span class="count" aria-label="未读数 3">3</span>
+              <span class="kbd">⌘ K</span>
+              <span class="kbd">Esc</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 提示 -->
+      <section class="doc-section" id="alerts" aria-labelledby="alerts-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="alerts-title"><span class="doc-section__num">05</span>提示与通知</h2>
+          <p class="doc-section__desc">行内提示用于需要阅读的说明，危险级必须给出处理建议；一次性反馈用 Toast，不要堆在页面顶部。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo demo--wide">
+            <p class="demo__label">行内提示</p>
+            <div class="demo__body demo__body--col">
+              <div class="alert alert--info" role="status">
+                <span class="icon alert__icon icon-i-info" aria-hidden="true"></span>
+                <div class="alert__body">
+                  <span class="alert__title">发布前会自动跑一次视觉回归</span>
+                  <span>若基线有差异，会在变更记录里标出受影响的页面。</span>
+                </div>
+              </div>
+
+              <div class="alert alert--success" role="status">
+                <span class="icon alert__icon icon-i-check" aria-hidden="true"></span>
+                <div class="alert__body"><span class="alert__title">已保存到草稿</span></div>
+              </div>
+
+              <div class="alert alert--warning" role="alert">
+                <span class="icon alert__icon icon-i-warning" aria-hidden="true"></span>
+                <div class="alert__body">
+                  <span class="alert__title">该项目的默认分支受保护</span>
+                  <span>请新建分支后再提交，或在项目设置中调整保护规则。</span>
+                </div>
+              </div>
+
+              <div class="alert alert--danger" role="alert">
+                <span class="icon alert__icon icon-i-alert" aria-hidden="true"></span>
+                <div class="alert__body">
+                  <span class="alert__title">删除后无法恢复</span>
+                  <span>确认不再需要该项目后，可前往回收站前先导出数据。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo demo--wide">
+            <p class="demo__label">Toast</p>
+            <div class="demo__body demo__body--start">
+              <div class="toast" role="status">
+                <span class="toast__dot" aria-hidden="true"></span>
+                <div class="toast__text">
+                  <strong>已发布到生产环境</strong>
+                  版本 v2.4.1 · 3 秒前
+                </div>
+                <button class="toast__close" type="button" aria-label="关闭通知">
+                  <span class="icon icon-i-x" aria-hidden="true"></span>
+                </button>
+              </div>
+              <button class="btn btn--secondary btn--sm" type="button" id="toast-trigger">
+                <span class="icon icon-i-bell" aria-hidden="true"></span>触发浮层通知
+              </button>
+            </div>
+          </div>
+
+          <div class="toasts" id="toasts" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 06 卡片与列表 -->
+      <section class="doc-section" id="cards" aria-labelledby="cards-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="cards-title"><span class="doc-section__num">06</span>卡片与列表</h2>
+          <p class="doc-section__desc">卡片用 1px 边框表达层级，可使用轻微内高光；卡片最多嵌套一层，可点击的卡片整块响应 hover。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">卡片</p>
+            <div class="card">
+              <div class="card__header">
+                <span class="card__title">发布检查清单</span>
+                <span class="badge badge--warning badge--dot">待审核</span>
+              </div>
+              <div class="card__body">共 6 项，其中 2 项待确认。审核通过后将自动合并并部署。</div>
+              <div class="card__footer">
+                <button class="btn btn--ghost btn--sm" type="button">查看详情</button>
+                <button class="btn btn--primary btn--sm" type="button">开始审核</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">列表行</p>
+            <div class="list">
+              <div class="list__row">
+                <span class="avatar avatar--sm" aria-hidden="true">林</span>
+                <div class="list__main">
+                  <div class="list__title">首页改版 · 视觉走查</div>
+                  <div class="list__meta">林一 · 今天 10:24</div>
+                </div>
+                <span class="badge badge--brand badge--dot">进行中</span>
+                <button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="更多操作">
+                  <span class="icon icon-i-more" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="list__row">
+                <span class="avatar avatar--sm" aria-hidden="true">周</span>
+                <div class="list__main">
+                  <div class="list__title">表格密度调整</div>
+                  <div class="list__meta">周明 · 昨天 18:02</div>
+                </div>
+                <span class="badge badge--success badge--dot">已完成</span>
+                <button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="更多操作">
+                  <span class="icon icon-i-more" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="list__row">
+                <span class="avatar avatar--sm" aria-hidden="true">陈</span>
+                <div class="list__main">
+                  <div class="list__title">移动端导航折叠</div>
+                  <div class="list__meta">陈可 · 12 月 20 日</div>
+                </div>
+                <span class="badge badge--danger badge--dot">已阻塞</span>
+                <button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="更多操作">
+                  <span class="icon icon-i-more" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo demo--wide">
+            <p class="demo__label">活动流</p>
+            <div class="feed">
+              <div class="feed__item">
+                <span class="avatar avatar--sm" aria-hidden="true">林</span>
+                <div><strong>林一</strong> 把「首页改版」移到 进行中 <span class="feed__time">· 10:24</span></div>
+              </div>
+              <div class="feed__item">
+                <span class="avatar avatar--sm" aria-hidden="true">周</span>
+                <div><strong>周明</strong> 更新了 表格密度调整 的说明 <span class="feed__time">· 昨天</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 表格 -->
+      <section class="doc-section" id="table" aria-labelledby="table-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="table-title"><span class="doc-section__num">07</span>数据表格</h2>
+          <p class="doc-section__desc">必须包在可键盘滚动的容器里；数字列右对齐并使用等宽数字；排序状态只标在当前排序列，筛选结果数量需要可感知；行内操作不超过两个。</p>
+        </div>
+
+        <div class="demo demo--wide">
+          <p class="demo__label">基础表格</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="项目列表">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">项目</th>
+                  <th scope="col">负责人</th>
+                  <th scope="col">状态</th>
+                  <th scope="col" class="table__num">页面数</th>
+                  <th scope="col" class="table__num">更新时间</th>
+                  <th scope="col"><span class="sr-only">操作</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>官网首页改版</td>
+                  <td><span class="avatar avatar--sm" aria-hidden="true">林</span> 林一</td>
+                  <td><span class="badge badge--brand badge--dot">进行中</span></td>
+                  <td class="table__num">12</td>
+                  <td class="table__num">今天 10:24</td>
+                  <td>
+                    <div class="table__actions">
+                      <button class="btn btn--ghost btn--sm" type="button">打开</button>
+                      <button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="更多操作">
+                  <span class="icon icon-i-more" aria-hidden="true"></span>
+                </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>价格页 A/B 实验</td>
+                  <td><span class="avatar avatar--sm" aria-hidden="true">周</span> 周明</td>
+                  <td><span class="badge badge--warning badge--dot">待审核</span></td>
+                  <td class="table__num">4</td>
+                  <td class="table__num">昨天 18:02</td>
+                  <td>
+                    <div class="table__actions">
+                      <button class="btn btn--ghost btn--sm" type="button">打开</button>
+                      <button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="更多操作">
+                  <span class="icon icon-i-more" aria-hidden="true"></span>
+                </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>帮助中心迁移</td>
+                  <td><span class="avatar avatar--sm" aria-hidden="true">陈</span> 陈可</td>
+                  <td><span class="badge badge--success badge--dot">已完成</span></td>
+                  <td class="table__num">38</td>
+                  <td class="table__num">12 月 20 日</td>
+                  <td>
+                    <div class="table__actions">
+                      <button class="btn btn--ghost btn--sm" type="button">打开</button>
+                      <button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="更多操作">
+                  <span class="icon icon-i-more" aria-hidden="true"></span>
+                </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <span>共 3 项 · 每页 20 项</span>
+              <div class="demo__row" role="group" aria-label="分页">
+                <button class="btn btn--secondary btn--sm" type="button" disabled>上一页</button>
+                <button class="btn btn--secondary btn--sm" type="button" disabled>下一页</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="demo__label">排序</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="可排序表格">
+            <table class="table" data-sort-table>
+              <thead>
+                <tr>
+                  <th scope="col" data-sort="text">
+                    <button class="table__sort" type="button">页面名称<span class="icon icon-i-chevron-down" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" class="table__num" data-sort="num">
+                    <button class="table__sort" type="button">访问量<span class="icon icon-i-chevron-down" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" class="table__num" data-sort="num">
+                    <button class="table__sort" type="button">转化率<span class="icon icon-i-chevron-down" aria-hidden="true"></span></button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>首页</td>
+                  <td class="table__num" data-value="18420">18,420</td>
+                  <td class="table__num" data-value="3.8">3.8%</td>
+                </tr>
+                <tr>
+                  <td>定价</td>
+                  <td class="table__num" data-value="9310">9,310</td>
+                  <td class="table__num" data-value="6.2">6.2%</td>
+                </tr>
+                <tr>
+                  <td>博客</td>
+                  <td class="table__num" data-value="24870">24,870</td>
+                  <td class="table__num" data-value="1.4">1.4%</td>
+                </tr>
+                <tr>
+                  <td>帮助中心</td>
+                  <td class="table__num" data-value="6120">6,120</td>
+                  <td class="table__num" data-value="2.1">2.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="demo__label">筛选</p>
+          <div class="filter-bar" data-filter-bar="filter-table">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-filter="active" aria-pressed="false">进行中</button>
+            <button class="chip" type="button" data-filter="review" aria-pressed="false">待审核</button>
+            <button class="chip" type="button" data-filter="done" aria-pressed="false">已完成</button>
+            <span class="filter-bar__count" role="status" aria-live="polite">显示 4 / 4 条</span>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="按状态筛选的表格">
+            <table class="table" id="filter-table">
+              <thead>
+                <tr>
+                  <th scope="col">项目</th>
+                  <th scope="col">负责人</th>
+                  <th scope="col">状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-filter="active">
+                  <td>官网首页改版</td>
+                  <td>林一</td>
+                  <td><span class="badge badge--brand badge--dot">进行中</span></td>
+                </tr>
+                <tr data-filter="review">
+                  <td>价格页 A/B 实验</td>
+                  <td>周明</td>
+                  <td><span class="badge badge--warning badge--dot">待审核</span></td>
+                </tr>
+                <tr data-filter="done">
+                  <td>帮助中心迁移</td>
+                  <td>陈可</td>
+                  <td><span class="badge badge--success badge--dot">已完成</span></td>
+                </tr>
+                <tr data-filter="active">
+                  <td>移动端导航折叠</td>
+                  <td>陈可</td>
+                  <td><span class="badge badge--brand badge--dot">进行中</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 头像 -->
+      <section class="doc-section" id="avatars" aria-labelledby="avatars-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="avatars-title"><span class="doc-section__num">08</span>头像与成员</h2>
+          <p class="doc-section__desc">无头像时用姓名首字，底色用中性色而非品牌色；在线状态需文字或图标辅助，不能只靠绿点。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">尺寸与叠放</p>
+            <div class="demo__body">
+              <span class="avatar avatar--sm" aria-hidden="true">林</span>
+              <span class="avatar" aria-hidden="true">周</span>
+              <span class="avatar avatar--lg" aria-hidden="true">陈</span>
+              <span class="avatar avatar--lg avatar--brand" aria-hidden="true">AI</span>
+              <div class="avatar-group" aria-label="3 位成员">
+                <span class="avatar avatar--sm" aria-hidden="true">林</span>
+                <span class="avatar avatar--sm" aria-hidden="true">周</span>
+                <span class="avatar avatar--sm" aria-hidden="true">陈</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">成员行</p>
+            <div class="list">
+              <div class="list__row">
+                <span class="avatar" aria-hidden="true">林<span class="avatar__presence"></span></span>
+                <div class="list__main">
+                  <div class="list__title">林一</div>
+                  <div class="list__meta">设计团队 · 在线</div>
+                </div>
+                <span class="badge">管理员</span>
+              </div>
+              <div class="list__row">
+                <span class="avatar" aria-hidden="true">周</span>
+                <div class="list__main">
+                  <div class="list__title">周明</div>
+                  <div class="list__meta">前端团队 · 2 小时前</div>
+                </div>
+                <span class="badge">成员</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 空 / 载 / 错 -->
+      <section class="doc-section" id="states" aria-labelledby="states-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="states-title"><span class="doc-section__num">09</span>空态 · 加载 · 错误</h2>
+          <p class="doc-section__desc">三种状态都必须设计；空态给出下一步动作，加载用与内容同尺寸的骨架，错误给出重试与原因。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">空态</p>
+            <div class="empty">
+              <span class="empty__mark" aria-hidden="true">
+                <span class="icon icon-i-folder" aria-hidden="true"></span>
+              </span>
+              <span class="empty__title">还没有任何项目</span>
+              <span class="empty__desc">创建第一个项目后，这里会显示最近访问与成员动态。</span>
+              <button class="btn btn--primary btn--sm" type="button">新建项目</button>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">错误态</p>
+            <div class="empty empty--error" role="alert">
+              <span class="empty__mark" aria-hidden="true">
+                <span class="icon icon-i-alert" aria-hidden="true"></span>
+              </span>
+              <span class="empty__title">数据加载失败</span>
+              <span class="empty__desc">网络超时（错误码 504），请检查连接后重试。</span>
+              <button class="btn btn--secondary btn--sm" type="button">重新加载</button>
+            </div>
+          </div>
+
+          <div class="demo demo--wide">
+            <p class="demo__label">骨架屏</p>
+            <div style="display:flex; flex-direction:column; gap:8px">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--wide"></div>
+              <div class="skeleton skeleton--mid"></div>
+              <div class="skeleton skeleton--wide"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 浮层 -->
+      <section class="doc-section" id="overlay" aria-labelledby="overlay-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="overlay-title"><span class="doc-section__num">10</span>浮层与弹窗</h2>
+          <p class="doc-section__desc">浮层只承载次级操作，靠阴影与 1px 边框浮起；弹窗必须可 Esc 关闭、关闭后焦点回到触发按钮。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">下拉菜单</p>
+            <div class="menu" role="menu" aria-label="项目操作">
+              <button class="menu__item" type="button" role="menuitem">
+                <span class="menu__item-label"><span class="icon icon-i-folder" aria-hidden="true"></span>打开项目</span>
+                <span class="menu__hint">↵</span>
+              </button>
+              <button class="menu__item" type="button" role="menuitem">
+                <span class="menu__item-label"><span class="icon icon-i-copy" aria-hidden="true"></span>复制链接</span>
+                <span class="menu__hint">⌘C</span>
+              </button>
+              <button class="menu__item" type="button" role="menuitem">
+                <span class="menu__item-label"><span class="icon icon-i-archive" aria-hidden="true"></span>归档</span>
+              </button>
+              <div class="menu__sep" role="separator"></div>
+              <button class="menu__item menu__item--danger" type="button" role="menuitem">
+                <span class="menu__item-label"><span class="icon icon-i-trash" aria-hidden="true"></span>删除项目</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">悬浮卡片</p>
+            <div class="popover">
+              <div class="popover__title">发布到生产环境</div>
+              <div class="popover__body">将合并 3 个提交，并触发一次完整构建与视觉回归。</div>
+              <div class="popover__foot">
+                <button class="btn btn--ghost btn--sm" type="button">取消</button>
+                <button class="btn btn--primary btn--sm" type="button">确认发布</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo demo--wide">
+            <p class="demo__label">对话框</p>
+            <div class="demo__body">
+              <button class="btn btn--danger" type="button" id="dialog-open">打开删除确认</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 标签页与导航 -->
+      <section class="doc-section" id="nav" aria-labelledby="nav-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="nav-title"><span class="doc-section__num">11</span>标签页与导航</h2>
+          <p class="doc-section__desc">标签页用 aria-selected 表达状态并支持方向键；面包屑只表示层级、不能当浏览历史；当前页用 aria-current="page"；步骤条需同时标出已完成与当前步。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo demo--wide">
+            <p class="demo__label">标签页</p>
+            <div class="tabs" role="tablist" aria-label="项目视图">
+              <button class="tab" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview">概览</button>
+              <button class="tab" id="tab-activity" type="button" role="tab" aria-selected="false" aria-controls="panel-activity" tabindex="-1">活动</button>
+              <button class="tab" id="tab-settings" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1">设置</button>
+            </div>
+            <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">共 12 个页面、3 位协作者，最近一次发布在 2 小时前。</div>
+            <div class="tab-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>林一 更新了首页 Hero 区；周明 合并了 2 个提交。</div>
+            <div class="tab-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>默认分支 main，分支保护已开启，发布后自动部署到生产环境。</div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">面包屑</p>
+            <nav class="breadcrumb" aria-label="面包屑">
+              <a href="#nav">工作区</a>
+              <span class="breadcrumb__sep" aria-hidden="true">/</span>
+              <a href="#nav">设计团队</a>
+              <span class="breadcrumb__sep" aria-hidden="true">/</span>
+              <span aria-current="page">官网首页改版</span>
+            </nav>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">分页</p>
+            <nav class="pager" aria-label="分页">
+              <button class="pager__btn" type="button" data-dir="prev" aria-label="上一页" disabled>
+                <span class="icon icon-i-chevron-left" aria-hidden="true"></span>
+              </button>
+              <button class="pager__btn" type="button" data-page="1" aria-current="page">1</button>
+              <button class="pager__btn" type="button" data-page="2">2</button>
+              <button class="pager__btn" type="button" data-page="3">3</button>
+              <span class="pager__gap" aria-hidden="true">…</span>
+              <button class="pager__btn" type="button" data-page="12">12</button>
+              <button class="pager__btn" type="button" data-dir="next" aria-label="下一页">
+                <span class="icon icon-i-chevron-right" aria-hidden="true"></span>
+              </button>
+            </nav>
+            <p class="sr-only" id="pager-status" role="status">第 1 页，共 12 页</p>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">步骤条</p>
+            <ol class="steps">
+              <li class="step is-done">
+                <span class="step__head"><span class="step__mark">1</span><span class="step__line"></span></span>
+                <span class="step__label">填写信息</span>
+              </li>
+              <li class="step is-current">
+                <span class="step__head"><span class="step__mark">2</span><span class="step__line"></span></span>
+                <span class="step__label">上传素材</span>
+              </li>
+              <li class="step">
+                <span class="step__head"><span class="step__mark">3</span><span class="step__line"></span></span>
+                <span class="step__label">确认发布</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">分割线</p>
+            <div class="demo__body demo__body--col">
+              <div class="divider" role="separator"></div>
+              <p class="divider divider--text">或使用邀请链接加入</p>
+              <div class="divider" role="separator"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 数据展示 -->
+      <section class="doc-section" id="data" aria-labelledby="data-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="data-title"><span class="doc-section__num">12</span>数据展示</h2>
+          <p class="doc-section__desc">数字列一律启用等宽数字；进度条要有 role="progressbar" 与 aria-valuenow；描述列表用 dl 语义；时间线按时间倒序；折叠面板标题即触发器，默认收起。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo demo--wide">
+            <p class="demo__label">指标</p>
+            <div class="stats">
+              <div class="stat">
+                <span class="stat__label">活跃项目</span>
+                <span class="stat__value">128</span>
+                <span class="stat__delta stat__delta--up"><span class="icon icon-i-arrow-up" aria-hidden="true"></span>8.2% 较上周</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">本周发布</span>
+                <span class="stat__value">24</span>
+                <span class="stat__delta stat__delta--down"><span class="icon icon-i-arrow-down" aria-hidden="true"></span>3.1% 较上周</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">待处理评审</span>
+                <span class="stat__value">7</span>
+                <span class="stat__delta">与上周持平</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">进度条</p>
+            <div class="demo__body demo__body--col">
+              <div class="progress-row">
+                <div class="progress-row__meta"><span>视觉回归</span><span>68%</span></div>
+                <div class="progress" role="progressbar" aria-label="视觉回归" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                  <span class="progress__bar" style="width: 68%"></span>
+                </div>
+              </div>
+              <div class="progress-row">
+                <div class="progress-row__meta"><span>构建与部署</span><span>100%</span></div>
+                <div class="progress" role="progressbar" aria-label="构建与部署" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                  <span class="progress__bar" style="width: 100%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">描述列表</p>
+            <dl class="desc">
+              <dt>负责人</dt>
+              <dd>林一</dd>
+              <dt>所属团队</dt>
+              <dd>设计团队</dd>
+              <dt>创建时间</dt>
+              <dd>2026 年 12 月 18 日</dd>
+              <dt>默认分支</dt>
+              <dd>main</dd>
+            </dl>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">时间线</p>
+            <div class="timeline">
+              <div class="timeline__item is-current">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">发布 v2.4.1 到生产环境</div>
+                  <div class="timeline__meta">自动化 · 今天 10:24</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">视觉回归通过，共 42 张基线</div>
+                  <div class="timeline__meta">流水线 · 今天 10:19</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">陈可 合并了 3 个提交</div>
+                  <div class="timeline__meta">昨天 18:02</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo demo--wide">
+            <p class="demo__label">折叠面板</p>
+            <div class="accordion">
+              <details class="accordion__item" open>
+                <summary class="accordion__summary">发布流程包含哪些步骤？<span class="icon icon-i-chevron-down" aria-hidden="true"></span></summary>
+                <div class="accordion__body">填写变更说明 → 触发构建 → 视觉回归通过 → 合并并自动部署，全程无需手动审批。</div>
+              </details>
+              <details class="accordion__item">
+                <summary class="accordion__summary">如何回滚到上一个版本？<span class="icon icon-i-chevron-down" aria-hidden="true"></span></summary>
+                <div class="accordion__body">在「发布记录」中选择目标版本并点击回滚，30 秒内生效，期间旧版本继续对外服务。</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 交互反馈 -->
+      <section class="doc-section" id="feedback" aria-labelledby="feedback-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="feedback-title"><span class="doc-section__num">13</span>交互反馈</h2>
+          <p class="doc-section__desc">气泡提示只补充说明、不承载操作，且要能被键盘聚焦触发；滑块必须支持方向键微调；上传要写清格式与大小限制；抽屉与对话框一样需要 Esc 关闭与焦点回归。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">气泡提示</p>
+            <div class="demo__body">
+              <span class="tip">
+                <button class="btn btn--secondary btn--icon" type="button" aria-label="复制链接" aria-describedby="tip-copy">
+                  <span class="icon icon-i-copy" aria-hidden="true"></span>
+                </button>
+                <span class="tip__bubble" id="tip-copy" role="tooltip">复制链接</span>
+              </span>
+              <span class="tip">
+                <button class="btn btn--ghost" type="button" aria-describedby="tip-archive">
+                  <span class="icon icon-i-archive" aria-hidden="true"></span><span class="btn__label">归档</span>
+                </button>
+                <span class="tip__bubble" id="tip-archive" role="tooltip">归档后从列表隐藏，可在筛选中找回</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">滑块</p>
+            <div class="demo__body">
+              <div class="slider-row">
+                <label class="field__label" for="slider-build">并发构建数</label>
+                <input class="slider" id="slider-build" type="range" min="1" max="16" value="6" data-output="slider-build-value" />
+                <output class="slider__value" id="slider-build-value" for="slider-build">6</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">上传</p>
+            <label class="upload" id="upload">
+              <span class="icon icon-i-upload" aria-hidden="true"></span>
+              <span>拖拽文件到此处，或点击选择</span>
+              <span class="field__hint">支持 PNG / JPG，单个文件不超过 10 MB</span>
+              <input id="upload-input" type="file" multiple accept="image/png,image/jpeg" />
+            </label>
+            <div class="upload__files" id="upload-files" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">抽屉</p>
+            <div class="demo__body">
+              <button class="btn btn--secondary" type="button" id="drawer-open">
+                <span class="icon icon-i-sliders" aria-hidden="true"></span><span class="btn__label">打开项目设置</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 表单补齐 -->
+      <section class="doc-section" id="form-extra" aria-labelledby="form-extra-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="form-extra-title"><span class="doc-section__num">14</span>表单补齐</h2>
+          <p class="doc-section__desc">日期与数字沿用输入框规格；多选下拉用 aria-pressed 表达选中并回显已选数量；标签输入按回车确认、退格删除最后一个，删除按钮要有明确名称。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">日期</p>
+            <div class="field">
+              <label class="field__label" for="demo-date">发布日期</label>
+              <input class="input" id="demo-date" type="date" value="2026-12-24" />
+              <p class="field__hint">使用原生日期控件，格式随系统区域变化</p>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">数字输入</p>
+            <div class="field">
+              <label class="field__label" for="demo-retry">失败重试次数</label>
+              <div class="number">
+                <button class="number__btn" type="button" data-step="-1" aria-label="减少重试次数">
+                  <span class="icon icon-i-minus" aria-hidden="true"></span>
+                </button>
+                <input class="number__input" id="demo-retry" type="number" min="1" max="10" value="3" aria-label="失败重试次数" />
+                <button class="number__btn" type="button" data-step="1" aria-label="增加重试次数">
+                  <span class="icon icon-i-plus" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="field__hint">范围 1–10，可用上下方向键微调</p>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">多选下拉</p>
+            <details class="ms" id="ms-team">
+              <summary>
+                <span>所属团队</span>
+                <span class="ms__count" id="ms-count">未选择</span>
+                <span class="icon icon-i-chevron-down" aria-hidden="true"></span>
+              </summary>
+              <div class="ms__panel">
+                <button class="ms__option" type="button" aria-pressed="true">设计团队<span class="icon icon-i-check" aria-hidden="true"></span></button>
+                <button class="ms__option" type="button" aria-pressed="false">前端团队<span class="icon icon-i-check" aria-hidden="true"></span></button>
+                <button class="ms__option" type="button" aria-pressed="false">增长团队<span class="icon icon-i-check" aria-hidden="true"></span></button>
+              </div>
+            </details>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">标签输入</p>
+            <div class="tag-input" id="tag-input">
+              <span class="tag">设计<button class="tag__close" type="button" aria-label="移除标签 设计"><span class="icon icon-i-x" aria-hidden="true"></span></button></span>
+              <span class="tag">官网<button class="tag__close" type="button" aria-label="移除标签 官网"><span class="icon icon-i-x" aria-hidden="true"></span></button></span>
+              <input class="tag-input__field" id="tag-field" type="text" placeholder="输入后回车添加" aria-label="添加标签" />
+            </div>
+          </div>
+
+          <div class="demo demo--wide">
+            <p class="demo__label">日期区间</p>
+            <div class="demo__body demo__body--col">
+              <div class="range">
+                <input class="input" id="range-start" type="date" value="2026-12-01" aria-label="开始日期" />
+                <span class="range__sep" aria-hidden="true">至</span>
+                <input class="input" id="range-end" type="date" value="2026-12-23" aria-label="结束日期" />
+              </div>
+              <div class="chips">
+                <button class="chip" type="button" data-range="7" aria-pressed="false">近 7 天</button>
+                <button class="chip" type="button" data-range="30" aria-pressed="true">近 30 天</button>
+                <button class="chip" type="button" data-range="90" aria-pressed="false">近 90 天</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15 树形与穿梭 -->
+      <section class="doc-section" id="tree" aria-labelledby="tree-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="tree-title"><span class="doc-section__num">15</span>树形与穿梭</h2>
+          <p class="doc-section__desc">树用 role="tree"，同一时刻只保留一个 tabindex="0"，展开状态写 aria-expanded；方向键在可见节点间导航，Home / End 跳至首尾；穿梭框左右各一个列表，方向按钮的名称要说明搬运目标。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">树形</p>
+            <ul class="tree" id="demo-tree" role="tree" aria-label="页面结构">
+              <li class="tree__item" role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0">
+                <span class="tree__row">
+                  <span class="icon tree__chevron icon-i-chevron-down" aria-hidden="true"></span>
+                  <span class="icon icon-i-folder" aria-hidden="true"></span>
+                  <span class="tree__label">页面</span>
+                  <span class="count">3</span>
+                </span>
+                <ul class="tree__group" role="group">
+                  <li class="tree__item" role="treeitem" aria-selected="true" tabindex="-1">
+                    <span class="tree__row tree__row--leaf">
+                      <span class="icon icon-i-file" aria-hidden="true"></span>
+                      <span class="tree__label">首页</span>
+                    </span>
+                  </li>
+                  <li class="tree__item" role="treeitem" aria-selected="false" tabindex="-1">
+                    <span class="tree__row tree__row--leaf">
+                      <span class="icon icon-i-file" aria-hidden="true"></span>
+                      <span class="tree__label">定价</span>
+                    </span>
+                  </li>
+                  <li class="tree__item" role="treeitem" aria-selected="false" tabindex="-1">
+                    <span class="tree__row tree__row--leaf">
+                      <span class="icon icon-i-file" aria-hidden="true"></span>
+                      <span class="tree__label">关于我们</span>
+                    </span>
+                  </li>
+                </ul>
+              </li>
+              <li class="tree__item" role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1">
+                <span class="tree__row">
+                  <span class="icon tree__chevron icon-i-chevron-down" aria-hidden="true"></span>
+                  <span class="icon icon-i-folder" aria-hidden="true"></span>
+                  <span class="tree__label">组件</span>
+                  <span class="count">2</span>
+                </span>
+                <ul class="tree__group" role="group">
+                  <li class="tree__item" role="treeitem" aria-selected="false" tabindex="-1">
+                    <span class="tree__row tree__row--leaf">
+                      <span class="icon icon-i-file" aria-hidden="true"></span>
+                      <span class="tree__label">按钮</span>
+                    </span>
+                  </li>
+                  <li class="tree__item" role="treeitem" aria-selected="false" tabindex="-1">
+                    <span class="tree__row tree__row--leaf">
+                      <span class="icon icon-i-file" aria-hidden="true"></span>
+                      <span class="tree__label">表单</span>
+                    </span>
+                  </li>
+                </ul>
+              </li>
+              <li class="tree__item" role="treeitem" aria-selected="false" tabindex="-1">
+                <span class="tree__row tree__row--leaf">
+                  <span class="icon icon-i-file" aria-hidden="true"></span>
+                  <span class="tree__label">发布记录</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">穿梭框</p>
+            <div class="transfer">
+              <div class="transfer__panel">
+                <div class="transfer__head"><span>可选成员</span><span id="transfer-left-count">4</span></div>
+                <div class="transfer__list" id="transfer-left">
+                  <label class="check transfer__item"><input class="check__control" type="checkbox" /><span class="check__label">林一</span></label>
+                  <label class="check transfer__item"><input class="check__control" type="checkbox" /><span class="check__label">周明</span></label>
+                  <label class="check transfer__item"><input class="check__control" type="checkbox" /><span class="check__label">陈可</span></label>
+                  <label class="check transfer__item"><input class="check__control" type="checkbox" /><span class="check__label">苏晚</span></label>
+                </div>
+              </div>
+              <div class="transfer__actions">
+                <button class="btn btn--secondary btn--icon" type="button" id="transfer-to-right" aria-label="添加到已选">
+                  <span class="icon icon-i-chevron-right" aria-hidden="true"></span>
+                </button>
+                <button class="btn btn--secondary btn--icon" type="button" id="transfer-to-left" aria-label="从已选移除">
+                  <span class="icon icon-i-chevron-left" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="transfer__panel">
+                <div class="transfer__head"><span>已选成员</span><span id="transfer-right-count">1</span></div>
+                <div class="transfer__list" id="transfer-right">
+                  <label class="check transfer__item"><input class="check__control" type="checkbox" /><span class="check__label">沈知</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16 通知中心 -->
+      <section class="doc-section" id="inbox" aria-labelledby="inbox-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="inbox-title"><span class="doc-section__num">16</span>通知中心</h2>
+          <p class="doc-section__desc">未读状态需同时使用圆点与“未读”文字，不只靠颜色；点开即标记已读；「全部已读」前要能看到未读数量。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo">
+            <p class="demo__label">通知列表</p>
+            <div class="inbox" id="inbox-panel">
+              <div class="inbox__head">
+                <span class="inbox__title">
+                  <span class="icon icon-i-inbox" aria-hidden="true"></span>通知
+                  <span class="count" id="inbox-count" aria-hidden="true">3</span>
+                  <span class="sr-only" id="inbox-announcement" role="status" aria-live="polite">3 条未读通知</span>
+                </span>
+                <button class="btn btn--ghost btn--sm" type="button" id="inbox-read-all">全部已读</button>
+              </div>
+              <div class="inbox__list">
+                <button class="inbox__item" type="button">
+                  <span class="inbox__dot" aria-hidden="true"></span>
+                  <span class="inbox__state">未读</span>
+                  <span class="inbox__body">
+                    <span class="inbox__text">视觉回归通过，42 张基线全部一致</span>
+                    <span class="inbox__time">2 分钟前</span>
+                  </span>
+                </button>
+                <button class="inbox__item" type="button">
+                  <span class="inbox__dot" aria-hidden="true"></span>
+                  <span class="inbox__state">未读</span>
+                  <span class="inbox__body">
+                    <span class="inbox__text">周明 邀请你加入「价格页 A/B 实验」</span>
+                    <span class="inbox__time">1 小时前</span>
+                  </span>
+                </button>
+                <button class="inbox__item" type="button">
+                  <span class="inbox__dot" aria-hidden="true"></span>
+                  <span class="inbox__state">未读</span>
+                  <span class="inbox__body">
+                    <span class="inbox__text">v2.4.1 已发布到生产环境</span>
+                    <span class="inbox__time">今天 10:24</span>
+                  </span>
+                </button>
+                <button class="inbox__item is-read" type="button">
+                  <span class="inbox__dot" aria-hidden="true"></span>
+                  <span class="inbox__state">已读</span>
+                  <span class="inbox__body">
+                    <span class="inbox__text">帮助中心迁移已完成</span>
+                    <span class="inbox__time">昨天 18:02</span>
+                  </span>
+                </button>
+              </div>
+              <div class="inbox__foot">
+                <button class="btn btn--ghost btn--sm" type="button">查看全部通知</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17 代码与快捷键 -->
+      <section class="doc-section" id="code" aria-labelledby="code-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="code-title"><span class="doc-section__num">17</span>代码片段与快捷键</h2>
+          <p class="doc-section__desc">代码块用等宽字体并可横向滚动，复制后给出即时反馈；快捷键用 kbd 元素逐个包裹按键，组合键之间留 4px。</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo demo--wide">
+            <p class="demo__label">代码片段</p>
+            <div class="code">
+              <div class="code__head">
+                <span>button.css</span>
+                <button class="btn btn--ghost btn--sm" type="button" id="code-copy">
+                  <span class="icon icon-i-copy" aria-hidden="true"></span><span class="btn__label" id="code-copy-label">复制</span>
+                </button>
+              </div>
+              <pre class="code__pre"><code><span class="code__com">/* 主按钮：每屏只允许一个 */</span>
+<span class="code__key">.btn--primary</span> {
+  color: var(--on-brand);
+  background: var(--brand-solid);
+  border-radius: <span class="code__str">6px</span>;
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="demo">
+            <p class="demo__label">快捷键</p>
+            <div class="keys">
+              <div class="keys__row">
+                <span class="keys__name">打开命令面板</span>
+                <span class="keys__combo"><span class="kbd">⌘</span><span class="kbd">K</span></span>
+              </div>
+              <div class="keys__row">
+                <span class="keys__name">保存更改</span>
+                <span class="keys__combo"><span class="kbd">⌘</span><span class="kbd">S</span></span>
+              </div>
+              <div class="keys__row">
+                <span class="keys__name">搜索项目</span>
+                <span class="keys__combo"><span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">F</span></span>
+              </div>
+              <div class="keys__row">
+                <span class="keys__name">关闭浮层</span>
+                <span class="keys__combo"><span class="kbd">Esc</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </section>
+
+      <section class="view" data-view="login" hidden>
+        <div class="auth">
+          <div class="card auth__card">
+            <div class="auth__head">
+              <div class="auth__logo" aria-hidden="true">GD</div>
+              <h1 class="auth__title" id="auth-title">欢迎回来</h1>
+              <p class="auth__sub" id="auth-sub">登录 Gear Design 工作台，继续管理你的项目与流程</p>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="登录方式">
+              <button class="tab" id="lg-tab-pwd" type="button" role="tab" aria-selected="true" aria-controls="lg-panel-pwd">密码登录</button>
+              <button class="tab" id="lg-tab-reg" type="button" role="tab" aria-selected="false" aria-controls="lg-panel-reg" tabindex="-1">注册账号</button>
+            </div>
+
+            <div class="tab-panel" id="lg-panel-pwd" role="tabpanel" aria-labelledby="lg-tab-pwd">
+              <div class="field">
+                <label class="field__label" for="lg-mail">邮箱或手机号</label>
+                <input class="input" id="lg-mail" type="text" autocomplete="username" placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <div class="field__row">
+                  <label class="field__label" for="lg-pwd">密码</label>
+                  <span class="field__hint">密码找回示例</span>
+                </div>
+                <input class="input" id="lg-pwd" type="password" autocomplete="current-password" placeholder="请输入密码" />
+              </div>
+              <div class="check">
+                <input class="check__control" type="checkbox" id="lg-remember" checked />
+                <span class="check__text"><label class="check__label" for="lg-remember">30 天内自动登录</label></span>
+              </div>
+              <button class="btn btn--primary btn--lg btn--block" type="button"><span class="btn__label">登录</span></button>
+            </div>
+
+            <div class="tab-panel" id="lg-panel-reg" role="tabpanel" aria-labelledby="lg-tab-reg" hidden>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field__label" for="reg-name">昵称</label>
+                  <input class="input" id="reg-name" type="text" placeholder="2-12 个字符" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="reg-mail">邮箱</label>
+                  <input class="input" id="reg-mail" type="email" placeholder="name@example.com" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="reg-pwd">设置密码</label>
+                <input class="input" id="reg-pwd" type="password" autocomplete="new-password" placeholder="至少 8 位，含字母与数字" />
+              </div>
+              <div class="check">
+                <input class="check__control" type="checkbox" id="reg-agree" />
+                <span class="check__text"><label class="check__label" for="reg-agree">我已阅读并同意《服务协议》与《隐私政策》</label></span>
+              </div>
+              <button class="btn btn--primary btn--lg btn--block" type="button"><span class="btn__label">创建账号</span></button>
+            </div>
+
+            <div class="divider divider--text">或使用以下方式</div>
+            <button class="btn btn--secondary btn--block" type="button"><span class="btn__label">使用 GitHub 登录</span></button>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="user-center" hidden>
+        <div class="view-head">
+          <div>
+            <h1 class="page__title">用户中心</h1>
+            <p class="page__sub">个人信息、通知偏好与最近动态。</p>
+          </div>
+          <div class="view-head__actions">
+            <button class="btn btn--secondary" type="button"><span class="icon icon-i-download" aria-hidden="true"></span><span class="btn__label">导出数据</span></button>
+            <button class="btn btn--primary" type="button"><span class="icon icon-i-copy" aria-hidden="true"></span><span class="btn__label">编辑资料</span></button>
+          </div>
+        </div>
+
+        <div class="profile">
+          <span class="avatar avatar--lg avatar--brand" aria-hidden="true">林</span>
+          <div class="profile__main">
+            <div class="profile__name">林一 <span class="badge badge--brand badge--dot">已认证</span></div>
+            <div class="profile__meta">设计团队 · 高级设计师 · 上海</div>
+            <div class="profile__bio">专注于设计系统与体验度量，负责 Gear Design 的组件维护与场景级落地。</div>
+          </div>
+          <div class="profile__actions">
+            <button class="btn btn--secondary btn--sm" type="button"><span class="btn__label">修改头像</span></button>
+            <button class="btn btn--secondary btn--sm" type="button"><span class="btn__label">绑定手机</span></button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__label">本月参与项目</span>
+            <span class="stat__value">12</span>
+            <span class="stat__delta stat__delta--up"><span class="icon icon-i-arrow-up" aria-hidden="true"></span>2 个较上月</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">累计发布</span>
+            <span class="stat__value">46</span>
+            <span class="stat__delta">含 3 次紧急修复</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">团队积分</span>
+            <span class="stat__value">328</span>
+            <span class="stat__delta stat__delta--up"><span class="icon icon-i-arrow-up" aria-hidden="true"></span>本周 +18</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">加入天数</span>
+            <span class="stat__value">214</span>
+            <span class="stat__delta">2026 年 5 月加入</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">账号与偏好</span>
+            <span class="badge">仅自己可见</span>
+          </div>
+          <div class="card__body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="uc-name">显示名称</label>
+                <input class="input" id="uc-name" type="text" value="林一" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="uc-mail">登录邮箱</label>
+                <input class="input" id="uc-mail" type="email" value="linyi@gear.design" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="uc-team">所属团队</label>
+                <div class="select-wrap">
+                  <select class="select" id="uc-team">
+                    <option>设计团队</option>
+                    <option>前端团队</option>
+                    <option>增长团队</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="uc-zone">时区</label>
+                <div class="select-wrap">
+                  <select class="select" id="uc-zone">
+                    <option>Asia/Shanghai（UTC+8）</option>
+                    <option>Asia/Tokyo（UTC+9）</option>
+                    <option>Europe/London（UTC+0）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="uc-bio">个人简介</label>
+                <textarea class="textarea" id="uc-bio">专注于设计系统与体验度量，负责 Gear Design 的组件维护与场景级落地。</textarea>
+                <p class="field__hint">将展示在你的协作记录与团队首页</p>
+              </div>
+            </div>
+
+            <div class="divider" role="separator"></div>
+
+            <div class="field">
+              <span class="field__label" id="uc-notify-label">通知偏好</span>
+              <div id="uc-notify" role="group" aria-labelledby="uc-notify-label">
+                <label class="switch">
+                  <input type="checkbox" role="switch" checked />
+                  <span class="switch__track" aria-hidden="true"></span>
+                  <span class="check__text">
+                    <span class="check__label">邮件通知</span>
+                    <span class="check__hint">评论、指派与发布结果时发送</span>
+                  </span>
+                </label>
+                <label class="switch">
+                  <input type="checkbox" role="switch" />
+                  <span class="switch__track" aria-hidden="true"></span>
+                  <span class="check__text">
+                    <span class="check__label">每周摘要</span>
+                    <span class="check__hint">每周一上午发送项目周报</span>
+                  </span>
+                </label>
+                <label class="switch">
+                  <input type="checkbox" role="switch" checked />
+                  <span class="switch__track" aria-hidden="true"></span>
+                  <span class="check__text">
+                    <span class="check__label">安全提醒</span>
+                    <span class="check__hint">异地登录与敏感操作时提醒</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--secondary" type="button"><span class="btn__label">取消</span></button>
+            <button class="btn btn--primary" type="button"><span class="icon icon-i-check" aria-hidden="true"></span><span class="btn__label">保存更改</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">最近动态</span>
+            <button class="field__link" type="button">查看全部</button>
+          </div>
+          <div class="card__body">
+            <div class="timeline">
+              <div class="timeline__item is-current">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">发布了视觉回归基准 v3</div>
+                  <div class="timeline__meta">今天 10:24 · 官网首页改版</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">更新了「按钮」章节的可访问性说明</div>
+                  <div class="timeline__meta">昨天 16:40 · 设计系统</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">被 @周明 指派到「登录流程走查」</div>
+                  <div class="timeline__meta">3 天前 · 认证体验</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="user-admin" hidden>
+        <div class="view-head">
+          <div>
+            <h1 class="page__title">用户管理</h1>
+            <p class="page__sub">团队成员与权限维护；批量操作前请确认目标范围。</p>
+          </div>
+          <div class="view-head__actions">
+            <button class="btn btn--primary" type="button"><span class="icon icon-i-plus" aria-hidden="true"></span><span class="btn__label">新增用户</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <div class="filter-bar" data-example-filter>
+              <div class="input-wrap">
+                <span class="icon icon-i-search input-wrap__icon" aria-hidden="true"></span>
+                <input class="input input--with-icon" type="search" placeholder="搜索姓名或邮箱" aria-label="搜索用户" />
+              </div>
+              <div class="select-wrap">
+                <select class="select" aria-label="按角色筛选">
+                  <option>全部角色</option>
+                  <option>管理员</option>
+                  <option>设计成员</option>
+                  <option>访客</option>
+                </select>
+              </div>
+              <div class="select-wrap">
+                <select class="select" aria-label="按状态筛选">
+                  <option>全部状态</option>
+                  <option>正常</option>
+                  <option>待激活</option>
+                  <option>已停用</option>
+                </select>
+              </div>
+              <span class="filter-bar__count" role="status" aria-live="polite">显示 5 / 5 位用户</span>
+            </div>
+
+            <p class="table-scroll-hint">表格可横向滚动，查看完整内容。</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="用户列表">
+              <table class="table" data-example-table>
+                <thead>
+                  <tr>
+                    <th scope="col"><input class="check__control" type="checkbox" aria-label="全选用户" /></th>
+                    <th scope="col">用户</th>
+                    <th scope="col">角色</th>
+                    <th scope="col">状态</th>
+                    <th scope="col">最近登录</th>
+                    <th scope="col" class="table__num">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择林一" /></td>
+                    <td><span class="avatar avatar--sm" aria-hidden="true">林</span> 林一 · linyi@gear.design</td>
+                    <td><span class="badge badge--brand">管理员</span></td>
+                    <td><span class="badge badge--success badge--dot">正常</span></td>
+                    <td>今天 09:12</td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button">编辑</button>
+                      <button class="btn btn--ghost btn--sm" type="button">停用</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择周明" /></td>
+                    <td><span class="avatar avatar--sm" aria-hidden="true">周</span> 周明 · zhouming@gear.design</td>
+                    <td><span class="badge">设计成员</span></td>
+                    <td><span class="badge badge--warning badge--dot">待激活</span></td>
+                    <td>—</td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button">编辑</button>
+                      <button class="btn btn--secondary btn--sm" type="button">激活</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择陈可" /></td>
+                    <td><span class="avatar avatar--sm" aria-hidden="true">陈</span> 陈可 · chenke@gear.design</td>
+                    <td><span class="badge">设计成员</span></td>
+                    <td><span class="badge badge--success badge--dot">正常</span></td>
+                    <td>昨天 18:30</td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button">编辑</button>
+                      <button class="btn btn--ghost btn--sm" type="button">停用</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择苏晚" /></td>
+                    <td><span class="avatar avatar--sm" aria-hidden="true">苏</span> 苏晚 · suwan@gear.design</td>
+                    <td><span class="badge badge--warning">访客</span></td>
+                    <td><span class="badge badge--success badge--dot">正常</span></td>
+                    <td>12 月 20 日</td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button">编辑</button>
+                      <button class="btn btn--ghost btn--sm" type="button">停用</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择沈知" /></td>
+                    <td><span class="avatar avatar--sm" aria-hidden="true">沈</span> 沈知 · shenzhi@gear.design</td>
+                    <td><span class="badge">设计成员</span></td>
+                    <td><span class="badge badge--danger badge--dot">已停用</span></td>
+                    <td>11 月 02 日</td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button">编辑</button>
+                      <button class="btn btn--secondary btn--sm" type="button">启用</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="scheduler" hidden>
+        <div class="view-head">
+          <div>
+            <h1 class="page__title">任务调度管理</h1>
+            <p class="page__sub">定时任务的编排、状态与执行记录，单项任务操作见详情页。</p>
+          </div>
+          <div class="view-head__actions">
+            <button class="btn btn--secondary" type="button"><span class="icon icon-i-archive" aria-hidden="true"></span><span class="btn__label">导出记录</span></button>
+            <button class="btn btn--primary" type="button"><span class="icon icon-i-plus" aria-hidden="true"></span><span class="btn__label">新建任务</span></button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__label">运行中</span>
+            <span class="stat__value">6</span>
+            <span class="stat__delta stat__delta--up"><span class="icon icon-i-arrow-up" aria-hidden="true"></span>2 个较昨日</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">等待执行</span>
+            <span class="stat__value">18</span>
+            <span class="stat__delta">队列正常</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">今日成功</span>
+            <span class="stat__value">96</span>
+            <span class="stat__delta stat__delta--up"><span class="icon icon-i-check" aria-hidden="true"></span>成功率 98.9%</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">失败待处理</span>
+            <span class="stat__value">3</span>
+            <span class="stat__delta stat__delta--down"><span class="icon icon-i-warning" aria-hidden="true"></span>需人工跟进</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">任务列表</span>
+            <span class="badge badge--brand">5 个示例任务</span>
+          </div>
+          <div class="card__body">
+            <div class="filter-bar" data-example-filter>
+              <div class="input-wrap">
+                <span class="icon icon-i-search input-wrap__icon" aria-hidden="true"></span>
+                <input class="input input--with-icon" type="search" placeholder="搜索任务名或 ID" aria-label="搜索任务" />
+              </div>
+              <div class="select-wrap">
+                <select class="select" aria-label="按状态筛选">
+                  <option>全部状态</option>
+                  <option>运行中</option>
+                  <option>等待中</option>
+                  <option>已暂停</option>
+                  <option>失败</option>
+                </select>
+              </div>
+              <span class="filter-bar__count" role="status" aria-live="polite">显示 5 / 5 个任务</span>
+            </div>
+
+            <p class="table-scroll-hint">表格可横向滚动，查看完整内容。</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="任务运行列表">
+              <table class="table" data-example-table>
+                <thead>
+                  <tr>
+                    <th scope="col"><input class="check__control" type="checkbox" aria-label="全选任务" /></th>
+                    <th scope="col">任务名称</th>
+                    <th scope="col">触发方式</th>
+                    <th scope="col">上次执行</th>
+                    <th scope="col">状态</th>
+                    <th scope="col" class="table__num">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择订单增量同步" /></td>
+                    <td>订单增量同步</td>
+                    <td>cron：*/5 * * * *</td>
+                    <td><span class="icon icon-i-clock" aria-hidden="true"></span> 14:35</td>
+                    <td><span class="badge badge--success badge--dot">运行中</span></td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button"><span class="icon icon-i-play" aria-hidden="true"></span><span class="btn__label">执行</span></button>
+                      <a class="btn btn--ghost btn--sm" href="#/task-detail">详情</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择指标重算" /></td>
+                    <td>指标重算（T+1）</td>
+                    <td>每日 03:00</td>
+                    <td><span class="icon icon-i-clock" aria-hidden="true"></span> 03:00</td>
+                    <td><span class="badge">等待中</span></td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button"><span class="icon icon-i-play" aria-hidden="true"></span><span class="btn__label">执行</span></button>
+                      <button class="btn btn--ghost btn--sm" type="button">详情</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择渠道对账" /></td>
+                    <td>渠道对账</td>
+                    <td>每周一 06:00</td>
+                    <td><span class="icon icon-i-clock" aria-hidden="true"></span> 12 月 20 日</td>
+                    <td><span class="badge badge--danger badge--dot">失败</span></td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button"><span class="icon icon-i-refresh" aria-hidden="true"></span><span class="btn__label">重试</span></button>
+                      <button class="btn btn--ghost btn--sm" type="button">详情</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择邮件营销队列" /></td>
+                    <td>邮件营销队列</td>
+                    <td>每小时 :05</td>
+                    <td><span class="icon icon-i-clock" aria-hidden="true"></span> 13:05</td>
+                    <td><span class="badge badge--success badge--dot">运行中</span></td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button"><span class="icon icon-i-play" aria-hidden="true"></span><span class="btn__label">执行</span></button>
+                      <button class="btn btn--ghost btn--sm" type="button">详情</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input class="check__control" type="checkbox" aria-label="选择日志归档" /></td>
+                    <td>日志归档</td>
+                    <td>每日 02:00</td>
+                    <td><span class="icon icon-i-clock" aria-hidden="true"></span> 02:00</td>
+                    <td><span class="badge badge--warning">已暂停</span></td>
+                    <td class="table__num">
+                      <button class="btn btn--secondary btn--sm" type="button"><span class="icon icon-i-play" aria-hidden="true"></span><span class="btn__label">启用</span></button>
+                      <button class="btn btn--ghost btn--sm" type="button">详情</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="task-detail" hidden>
+        <div class="view-head">
+          <div>
+            <a class="field__link" href="#/scheduler"><span class="icon icon-i-chevron-left" aria-hidden="true"></span>返回任务列表</a>
+            <h1 class="page__title">订单增量同步</h1>
+            <p class="page__sub">任务 ID：gear.task.2026.order-sync · 数据管道执行器</p>
+          </div>
+          <div class="view-head__actions">
+            <button class="btn btn--secondary" type="button"><span class="icon icon-i-pause" aria-hidden="true"></span><span class="btn__label">暂停</span></button>
+            <button class="btn btn--primary" type="button"><span class="icon icon-i-play" aria-hidden="true"></span><span class="btn__label">立即执行</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">任务信息</span>
+            <span class="badge badge--success badge--dot">运行中</span>
+          </div>
+          <div class="card__body">
+            <dl class="desc">
+              <dt>调度周期</dt>
+              <dd>每 5 分钟（cron：*/5 * * * *）</dd>
+              <dt>负责人</dt>
+              <dd>林一 · 数据平台组</dd>
+              <dt>最近运行</dt>
+              <dd><span class="icon icon-i-clock" aria-hidden="true"></span> 12 月 23 日 14:32，耗时 8.6s</dd>
+              <dt>累计执行</dt>
+              <dd>本月 4,812 次 · 成功率 99.7%</dd>
+              <dt>重试策略</dt>
+              <dd>失败后退避重试 3 次，间隔 30s</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">执行流程</span>
+            <span class="badge">流水线 v3.2</span>
+          </div>
+          <div class="card__body">
+            <ol class="steps">
+              <li class="step is-done">
+                <span class="step__head"><span class="step__mark">1</span><span class="step__line"></span></span>
+                <span class="step__label">拉取增量</span>
+              </li>
+              <li class="step is-done">
+                <span class="step__head"><span class="step__mark">2</span><span class="step__line"></span></span>
+                <span class="step__label">清洗转换</span>
+              </li>
+              <li class="step is-current">
+                <span class="step__head"><span class="step__mark">3</span><span class="step__line"></span></span>
+                <span class="step__label">合并入 ODS</span>
+              </li>
+              <li class="step">
+                <span class="step__head"><span class="step__mark">4</span><span class="step__line"></span></span>
+                <span class="step__label">写回明细</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">最近执行记录</span>
+            <button class="field__link" type="button">查看全部</button>
+          </div>
+          <div class="card__body">
+            <div class="timeline">
+              <div class="timeline__item is-current">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">执行成功 · 合并 1,284 条订单</div>
+                  <div class="timeline__meta">今天 14:32 · 耗时 8.6s · 触发方式：定时</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">执行成功 · 合并 976 条订单</div>
+                  <div class="timeline__meta">今天 14:27 · 耗时 7.2s · 触发方式：定时</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">重试 1 次后成功</div>
+                  <div class="timeline__meta">今天 12:10 · 首次写入超时，间隔 30s 自动重试</div>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <div class="timeline__body">
+                  <div class="timeline__title">手动触发 · 全量重算</div>
+                  <div class="timeline__meta">昨天 20:03 · 由 周明 发起</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="skill" hidden>
+        <div class="view-head">
+          <div>
+            <h1 class="page__title">Gear Design Skill</h1>
+            <p class="page__sub">以 Agent Skills 开放格式提供可移植的设计指导；按所用 Agent 的说明安装和启用。</p>
+          </div>
+          <div class="view-head__actions">
+            <button class="btn btn--ghost" type="button" id="skill-copy"><span class="icon icon-i-copy" aria-hidden="true"></span><span class="btn__label" id="skill-copy-label">复制</span></button>
+            <button class="btn btn--primary" type="button" id="skill-download"><span class="icon icon-i-download" aria-hidden="true"></span><span class="btn__label">下载 SKILL.md</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><span class="card__title">这是什么</span></div>
+          <div class="card__body">
+            <p>gear-design-skill 汇总设计语言、交互与无障碍原则；在原项目复用现有组件，在其他项目中适配其技术栈。</p>
+            <dl class="desc">
+              <dt>技能名</dt>
+              <dd>gear-design-skill</dd>
+              <dt>格式标准</dt>
+              <dd>标准 SKILL 包：一个目录 + SKILL.md（YAML frontmatter 含 name / description）</dd>
+              <dt>当前路径</dt>
+              <dd>skills/gear-design-skill/SKILL.md</dd>
+              <dt>校验</dt>
+              <dd>项目内运行 python tests/check_project.py；另需检查页面与交互</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><span class="card__title">给其他 Agent 的安装方式</span></div>
+          <div class="card__body">
+            <ol class="install-guide">
+              <li class="install-guide__item">
+                <span class="install-guide__number" aria-hidden="true">1</span>
+                <div><strong class="install-guide__title">获取技能文件</strong><p>下载 SKILL.md，或复制上方的完整内容。</p></div>
+              </li>
+              <li class="install-guide__item">
+                <span class="install-guide__number" aria-hidden="true">2</span>
+                <div><strong class="install-guide__title">放入技能目录</strong><p>将文件放进 <code>gear-design-skill</code> 目录，再按所用 Agent 的文档放到技能发现路径。</p></div>
+              </li>
+              <li class="install-guide__item">
+                <span class="install-guide__number" aria-hidden="true">3</span>
+                <div><strong class="install-guide__title">加载并使用</strong><p>按所用 Agent 的说明加载或调用技能；不同产品的发现方式可能不同。</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><span class="card__title">SKILL.md 内容</span></div>
+          <div class="card__body">
+            <div class="code">
+              <div class="code__head">
+                <span>gear-design-skill/SKILL.md</span>
+              </div>
+              <pre class="code__pre" id="skill-pre">加载中…</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="toc-scrim" hidden></div>
+
+<dialog class="dialog palette" id="palette" aria-labelledby="palette-title">
+  <p class="sr-only" id="palette-title">命令面板</p>
+  <div class="palette__search">
+    <span class="icon icon-i-search" aria-hidden="true"></span>
+    <input class="palette__input" id="palette-input" type="text" placeholder="搜索区块，回车跳转" aria-labelledby="palette-title" />
+    <span class="kbd">Esc</span>
+  </div>
+  <nav class="palette__list" aria-label="跳转到区块">
+    <a class="menu__item menu__item--start" href="#foundations" data-palette-item><span class="icon icon-i-layers" aria-hidden="true"></span>基础规范</a>
+    <a class="menu__item menu__item--start" href="#interaction-design" data-palette-item><span class="icon icon-i-cursor" aria-hidden="true"></span>交互与动效</a>
+    <a class="menu__item menu__item--start" href="#spacing" data-palette-item><span class="icon icon-i-sliders" aria-hidden="true"></span>间距</a>
+    <a class="menu__item menu__item--start" href="#buttons" data-palette-item><span class="icon icon-i-button" aria-hidden="true"></span>按钮</a>
+    <a class="menu__item menu__item--start" href="#form" data-palette-item><span class="icon icon-i-form" aria-hidden="true"></span>输入与表单</a>
+    <a class="menu__item menu__item--start" href="#choice" data-palette-item><span class="icon icon-i-check-square" aria-hidden="true"></span>选择控件</a>
+    <a class="menu__item menu__item--start" href="#badges" data-palette-item><span class="icon icon-i-tag" aria-hidden="true"></span>徽章与状态</a>
+    <a class="menu__item menu__item--start" href="#alerts" data-palette-item><span class="icon icon-i-bell" aria-hidden="true"></span>提示与通知</a>
+    <a class="menu__item menu__item--start" href="#cards" data-palette-item><span class="icon icon-i-layers" aria-hidden="true"></span>卡片与列表</a>
+    <a class="menu__item menu__item--start" href="#table" data-palette-item><span class="icon icon-i-grid" aria-hidden="true"></span>数据表格</a>
+    <a class="menu__item menu__item--start" href="#avatars" data-palette-item><span class="icon icon-i-users" aria-hidden="true"></span>头像与成员</a>
+    <a class="menu__item menu__item--start" href="#states" data-palette-item><span class="icon icon-i-loader" aria-hidden="true"></span>空态、加载与错误</a>
+    <a class="menu__item menu__item--start" href="#overlay" data-palette-item><span class="icon icon-i-window" aria-hidden="true"></span>浮层与弹窗</a>
+    <a class="menu__item menu__item--start" href="#nav" data-palette-item><span class="icon icon-i-menu" aria-hidden="true"></span>标签页与导航</a>
+    <a class="menu__item menu__item--start" href="#data" data-palette-item><span class="icon icon-i-chart" aria-hidden="true"></span>数据展示</a>
+    <a class="menu__item menu__item--start" href="#feedback" data-palette-item><span class="icon icon-i-cursor" aria-hidden="true"></span>交互反馈</a>
+    <a class="menu__item menu__item--start" href="#form-extra" data-palette-item><span class="icon icon-i-sliders" aria-hidden="true"></span>表单补齐</a>
+    <a class="menu__item menu__item--start" href="#tree" data-palette-item><span class="icon icon-i-folder" aria-hidden="true"></span>树形与穿梭</a>
+    <a class="menu__item menu__item--start" href="#inbox" data-palette-item><span class="icon icon-i-inbox" aria-hidden="true"></span>通知中心</a>
+    <a class="menu__item menu__item--start" href="#code" data-palette-item><span class="icon icon-i-code" aria-hidden="true"></span>代码与快捷键</a>
+    <p class="palette__empty" id="palette-empty" hidden>没有匹配的区块</p>
+  </nav>
+</dialog>
+
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+  <form method="dialog">
+    <div class="dialog__head">
+      <div>
+        <div class="dialog__title" id="delete-title">删除「官网首页改版」？</div>
+        <div class="dialog__desc" id="delete-desc">该项目下的 12 个页面会一并移入回收站，30 天后自动清空。</div>
+      </div>
+      <button class="icon-btn" type="submit" aria-label="关闭">
+        <span class="icon icon-i-x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <div class="field">
+        <label class="field__label" for="delete-confirm">输入项目名以确认</label>
+        <input class="input" id="delete-confirm" type="text" placeholder="官网首页改版" aria-describedby="delete-confirm-hint" />
+        <p class="field__hint" id="delete-confirm-hint">输入完整项目名称后可确认；此操作仅为示例。</p>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn btn--secondary" type="submit" value="cancel">取消</button>
+      <button class="btn btn--danger" type="submit" value="confirm" disabled>确认删除</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer__head">
+    <div>
+      <div class="drawer__title" id="drawer-title">项目设置</div>
+      <div class="drawer__desc">仅对当前项目生效</div>
+    </div>
+    <button class="icon-btn" type="button" id="drawer-close" aria-label="关闭抽屉">
+      <span class="icon icon-i-x" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="drawer__body">
+    <div class="field">
+      <label class="field__label" for="drawer-name">项目名称</label>
+      <input class="input" id="drawer-name" type="text" value="官网首页改版" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="drawer-desc">项目描述</label>
+      <textarea class="textarea" id="drawer-desc">面向新客的官网首页改版，含 12 个页面。</textarea>
+    </div>
+  </div>
+  <div class="drawer__foot">
+    <button class="btn btn--ghost" type="button" id="drawer-cancel">取消</button>
+    <button class="btn btn--primary" type="button" id="drawer-save">保存</button>
+  </div>
+</dialog>
+
+<script type="text/plain" id="skill-doc-src">
+---
+name: gear-design-skill
+description: Apply the Gear Design visual language, layout tokens, accessible interaction patterns, and component conventions when creating or modifying a page, component, or prototype that the user asks to match Gear Design.
+---
+
+# Gear Design
+
+Use this skill when the user asks for the Gear Design style or wants work on a project that uses it. Preserve the user's requirements, content, technology choices, and existing project conventions. Apply the design language to the requested task rather than converting the project to a particular framework.
+
+## Start with the source of truth
+
+1. Inspect the target project and its instructions. If the Gear Design reference project is available, read its design specification and the relevant existing components before editing; reuse its tokens, assets, and patterns where appropriate. The reference may evolve, so prefer its current implementation over a stale example in this skill.
+2. Determine the page's main action, content hierarchy, states, and responsive needs. Use realistic content and avoid implying that example data or unfinished actions are connected to a live service.
+3. If the reference project is unavailable, use the portable design guidance below. Adapt token and component names to the target stack instead of assuming Gear Design CSS classes or icon files exist.
+
+## Visual language
+
+- Use a restrained, compact application interface: clear headings, neutral layered surfaces, thin borders, modest radii, and a single prominent page action. Let spacing and typography establish hierarchy.
+- Use semantic color tokens for canvas, surface, panel, text, muted text, borders, brand, success, warning, danger, and focus. Support light and dark appearances when the target supports them; never communicate status through color alone.
+- Start with a 4 px spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, and 48 px. Related elements typically use 4–8 px; form fields use about 16 px; sibling page sections typically use 24 px. Adjust deliberately to the content and available space.
+- The reference uses a 13 px body baseline, a 11–22 px type scale, 4/6/8/12 px radii, and 28/32/36 px compact controls. These are starting points: maintain readability and appropriate pointer targets in the target context.
+- Use existing icons where possible. Decorative icons are hidden from assistive technology; icon-only actions need accessible names. Do not invent missing assets or assume a fixed asset path in another project.
+
+## Components and behavior
+
+- Build pages from a title and actions, optional filters or metrics, and clearly separated content regions. Use secondary or text actions for table rows. Arrange four metrics evenly when space permits and reflow on smaller screens.
+- Provide clear default, hover, focus, active, selected, disabled, loading, empty, and error states where relevant. Connect controls to observable behavior or identify them as illustrative. Keep displayed counts, filters, and sample data consistent.
+- Use explicit labels, meaningful error messages, and programmatic associations for form controls. Preserve user input when validation fails. Use native controls where suitable.
+- Make interactions keyboard operable, keep focus visible, and use appropriate accessible names and state. Dialogs move focus inside and restore it on close; destructive actions explain their consequences. For tables, expose the current sort direction on the active column and make overflow keyboard accessible.
+- Use restrained motion for state changes: the reference uses 100 ms for immediate feedback, 150 ms for state changes, and approximately 160–180 ms for notification and drawer entry. Respect reduced-motion preferences and do not rely on animation to convey meaning.
+- Reflow layouts and actions for narrow screens. If a table must scroll horizontally, offer a visible cue and keep the scroll region accessible to keyboard users. Verify content at the actual target breakpoints.
+
+## Reference project integration
+
+When working in the original zero-build Gear Design project, `index.html` contains the specification and views; `css/foundation.css`, `css/components.css`, and `css/extended.css` define styles; `js/` contains interactions; icons live under `assets/icons/`. Follow existing load order and relative asset paths. For new views, connect the navigation, hash route, and focus behavior. Do not copy these file paths or class names into an unrelated project without checking its structure.
+
+## Verify
+
+Run the target project's relevant checks. In the reference project, run `python tests/check_project.py` when Python and Node are available; this checks static integrity and JavaScript syntax, not visual or accessibility conformance. Where browser access is available, inspect the changed pages at desktop and narrow widths, exercise key interactions and keyboard focus, and check light/dark contrast. Report any checks that could not be performed and distinguish examples from implemented product functionality.
+</script>
+<script src="js/theme.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/overlays.js"></script>
+<script src="js/form-controls.js"></script>
+<script src="js/data-controls.js"></script>
+<script src="js/skill.js"></script>
+<script src="js/routes.js"></script>
+</body>
+</html>
