@@ -1,0 +1,113 @@
+/* Gear Design · layout gutters. A parent owns spacing; children own their padding. */
+:root {
+  --layout-gutter: var(--space-3);
+  --layout-gap: var(--space-3);
+  --layout-section-gap: var(--space-4);
+  --layout-container-padding: var(--space-6);
+  --layout-shell-radius: var(--radius-xl);
+}
+.app {
+  padding: var(--layout-gutter);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.sidebar {
+  top: var(--layout-gutter);
+  height: calc(100vh - var(--layout-gutter) * 2);
+  height: calc(100dvh - var(--layout-gutter) * 2);
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--layout-shell-radius);
+  overflow: hidden;
+}
+.sidebar > .workspace, .sidebar > .sidebar__foot { flex-shrink: 0; }
+.sidebar > .nav-groups {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px; /* Do not clip visible keyboard focus at a scroll boundary. */
+}
+.sidebar__foot { margin-top: 0; }
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+}
+.topbar {
+  top: var(--layout-gutter);
+  min-height: 44px;
+  height: auto;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--layout-shell-radius);
+}
+.crumbs { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: var(--space-1); }
+.crumbs strong { overflow-wrap: anywhere; }
+.topbar__actions { flex: 0 0 auto; }
+.page {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 var(--space-12);
+}
+.example-notice {
+  margin: 0 0 var(--layout-section-gap);
+  border-radius: var(--radius-lg);
+}
+.view[data-view="overview"]:not([hidden]) {
+  display: grid;
+  gap: var(--layout-section-gap);
+}
+.view[data-view="overview"] > header {
+  padding: var(--space-4) var(--space-1) var(--space-2);
+}
+.page__sub { max-width: 760px; }
+.doc-section {
+  scroll-margin-top: calc(var(--layout-gutter) + 64px + var(--layout-gap));
+  padding: var(--layout-container-padding);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--layout-shell-radius);
+  min-width: 0;
+}
+.doc-section:first-of-type { border-top: 1px solid var(--line); }
+.doc-section__head { margin-bottom: var(--space-6); }
+.demo-grid { gap: var(--space-6); }
+.demo { gap: var(--space-3); }
+.side-pattern-grid { gap: var(--space-4); }
+.palette-card, .palette-example { background: var(--panel); }
+.view:not([data-view="overview"]):not([data-view="login"]) > * + * {
+  margin-block-start: var(--layout-section-gap);
+}
+/* The narrow sidebar is an inset drawer, not an edge-to-edge rail. */
+@media (max-width: 960px) {
+  :root {
+    --layout-gutter: var(--space-2);
+    --layout-gap: var(--space-2);
+    --layout-section-gap: var(--space-3);
+    --layout-container-padding: var(--space-4);
+  }
+  .sidebar {
+    position: fixed;
+    inset: var(--layout-gutter) auto var(--layout-gutter) var(--layout-gutter);
+    height: auto;
+    width: min(272px, calc(100vw - var(--layout-gutter) * 2));
+    transform: translateX(calc(-100% - var(--layout-gutter) * 2));
+    overflow: hidden;
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .sidebar > .workspace { padding-inline-end: var(--space-8); }
+  .page { padding: 0 0 var(--space-8); }
+  .view[data-view="overview"] > header { padding: var(--space-3) var(--space-1) var(--space-2); }
+  .topbar { padding-inline: var(--space-3); }
+  .demo-grid { gap: var(--space-5); }
+}
+@media (max-width: 480px) {
+  :root { --layout-container-padding: var(--space-3); }
+  .topbar { gap: var(--space-2); padding-inline: var(--space-2); }
+  .topbar__actions { gap: var(--space-1); }
+  .doc-section__head { margin-bottom: var(--space-4); }
+}
+/* Keep absolutely positioned screen-reader text inside the scrollable table's containing block. */
+.table-wrap { position: relative; }

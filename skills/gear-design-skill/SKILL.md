@@ -21,6 +21,12 @@ Use this skill when the user asks for the Gear Design style or wants work on a p
 - The reference uses a 13 px body baseline, a 11–22 px type scale, 4/6/8/12 px radii, and 28/32/36 px compact controls. These are starting points: maintain readability and appropriate pointer targets in the target context.
 - Use existing icons where possible. Decorative icons are hidden from assistive technology; icon-only actions need accessible names. Do not invent missing assets or assume a fixed asset path in another project.
 
+## Container spacing
+
+- Separate independent bordered containers from the window edge and each other. Use the parent grid/flex gap rather than arbitrary per-child margins: desktop shell gutter 12px, sibling shell gap 12px, section gap 16px, section padding 24px; narrow shell values 8/8/12/16px (12px inner padding below 480px). Reuse 4px spacing tokens; these are defaults, not fixed dimensions for all products.
+- Use one border and radius around an independent surface. Leave a visible strip of canvas between neighboring panels; do not stack touching or doubled borders. Structure inside the same logical component (table rows, tree items, tabs, header/footer of a card) does not need an outer frame or individual margins. Nest only where logically useful.
+- The source example uses css/layout.css after other styles: an inset sticky sidebar and topbar, independent content sections, and an inset narrow-screen drawer. Preserve document scrolling and keyboard focus; align gutters and verify wide/narrow layout without horizontal overflow.
+
 ## Components and behavior
 
 - Build pages from a title and actions, optional filters or metrics, and clearly separated content regions. Use secondary or text actions for table rows. Arrange four metrics evenly when space permits and reflow on smaller screens.
