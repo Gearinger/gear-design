@@ -30,6 +30,14 @@ Use this skill when the user asks for the Gear Design style or wants work on a p
 - Use restrained motion for state changes: the reference uses 100 ms for immediate feedback, 150 ms for state changes, and approximately 160–180 ms for notification and drawer entry. Respect reduced-motion preferences and do not rely on animation to convey meaning.
 - Reflow layouts and actions for narrow screens. If a table must scroll horizontally, offer a visible cue and keep the scroll region accessible to keyboard users. Verify content at the actual target breakpoints.
 
+## Application sidebar patterns
+
+- Choose one standard navigation column for shallow pages (240–280px); choose a resource tree for hierarchical projects/categories; choose a two-level workbench for independent modules (48px icon rail + 200–264px contextual panel). Do not use two rails for a simple page.
+- Keep product identity, global search or one main action at the top; let the navigation body scroll independently; anchor account and meaningful connection state at the bottom. Use a neutral selected background plus one small semantic brand marker, consistent 16px icons, 32px compact rows, and right-aligned tabular counts. Use only actionable metrics, with text equivalents.
+- Use native links for real routes and aria-current="page" on the current route. Disclosure navigation can use details/summary and nested lists; do not mark it as an ARIA tree unless implementing the full tree keyboard contract. Icon-only module buttons need accessible names and aria-pressed or appropriate tab semantics, with their corresponding panel shown and inactive panels hidden.
+- Keep each module's resource selection and expansion independent; preserve keyboard focus and do not rely on hover. On touch use at least 44px targets as space permits; on narrow screens turn the actual application sidebar into a labeled, dismissible drawer with focus restoration. Do not substitute horizontal scrolling for accessible navigation.
+- In the current reference, see #sidebars (standard, tree, workbench). Copy relevant markup and load css/sidebar-patterns.css after the existing styles; js/sidebar-patterns.js illustrates sample selection, search and module switching. Integrate real routes, data and statuses in the consuming product.
+
 ## Reference project integration
 
 When working in the original zero-build Gear Design project, `index.html` contains the specification and views; `css/foundation.css`, `css/components.css`, and `css/extended.css` define styles; `js/` contains interactions; icons live under `assets/icons/`. Follow existing load order and relative asset paths. For new views, connect the navigation, hash route, and focus behavior. Do not copy these file paths or class names into an unrelated project without checking its structure.
