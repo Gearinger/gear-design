@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/extended.css" />
 <link rel="stylesheet" href="css/sidebar-patterns.css" />
+<link rel="stylesheet" href="css/palettes.css?v=20261224-palettes" />
 </head>
 <body>
 
@@ -35,6 +36,7 @@
         <div class="menu-group__body">
           <p class="toc__label">本页目录</p>
           <a class="toc__link" href="#foundations"><span class="icon icon-i-layers" aria-hidden="true"></span>基础规范</a>
+          <a class="toc__link" href="#palettes"><span class="icon icon-i-sliders" aria-hidden="true"></span>主题配色</a>
           <a class="toc__link" href="#interaction-design"><span class="icon icon-i-cursor" aria-hidden="true"></span>交互与动效</a>
           <a class="toc__link" href="#spacing"><span class="icon icon-i-sliders" aria-hidden="true"></span>间距</a>
           <a class="toc__link" href="#buttons"><span class="icon icon-i-button" aria-hidden="true"></span>按钮</a>
@@ -125,6 +127,12 @@
             <button class="menu__item menu__item--start" type="button" aria-label="湖蓝主色" data-accent-option="blue">
               <span class="swatch-dot swatch-dot--blue" aria-hidden="true"></span>湖蓝
             </button>
+            <button class="menu__item menu__item--start" type="button" aria-label="雾蓝淡紫配色" data-accent-option="mist">
+              <span class="swatch-dot swatch-dot--mist" aria-hidden="true"></span>雾蓝淡紫
+            </button>
+            <button class="menu__item menu__item--start" type="button" aria-label="深蓝淡杏配色" data-accent-option="apricot">
+              <span class="swatch-dot swatch-dot--apricot" aria-hidden="true"></span>深蓝淡杏
+            </button>
           </div>
         </details>
       </div>
@@ -135,18 +143,36 @@
       <section class="view is-active" data-view="overview">
       <header>
         <h1 class="page__title">设计规范</h1>
-        <p class="page__sub">左侧导航分组，右侧一页看完所有组件。主色为植物系橙，默认跟随系统外观；每个区块给出变体与状态，可直接照抄结构与类名。</p>
+        <p class="page__sub">左侧导航分组，右侧一页看完所有组件。默认主色为植物系橙，支持五种配色，跟随系统外观；每个区块给出变体与状态，可直接照抄结构与类名。</p>
       </header>
 
       <section class="doc-section" id="foundations" aria-labelledby="foundations-title">
         <div class="doc-section__head"><h2 class="doc-section__title" id="foundations-title">基础规范</h2><p class="doc-section__desc">设计变量是界面实现的共同来源；组件与页面应随主题、屏幕和用户偏好变化。</p></div>
         <div class="demo-grid">
-          <div class="demo"><p class="demo__label">颜色与主题</p><ul class="spacing-guidelines"><li>使用 canvas、surface、panel 区分背景层级；正文使用 text、text-2 和 text-3。</li><li>brand 表示品牌与主要操作；success、warning、danger 表示语义状态，必须同时提供文字或图标。</li><li>亮色、暗色及三种主色均使用语义变量；文字、控件和焦点状态须在每种主题下验证对比度。</li></ul></div>
+          <div class="demo"><p class="demo__label">颜色与主题</p><ul class="spacing-guidelines"><li>使用 canvas、surface、panel 区分背景层级；正文使用 text、text-2 和 text-3。</li><li>brand 表示品牌与主要操作；success、warning、danger 表示语义状态，必须同时提供文字或图标。</li><li>亮色、暗色及五种主色均使用语义变量；文字、控件和焦点状态须在每种主题下验证对比度。</li></ul></div>
           <div class="demo"><p class="demo__label">文字与排版</p><ul class="spacing-guidelines"><li>字阶为 11、12、13、14、16、20、22px，分别通过 --font-xs 至 --font-3xl 使用；正文基准为 13px。</li><li>页面标题使用 22px，主要区块标题和强调数字使用 20px；辅助信息使用 11–12px。保持标题层级，长文本允许换行。</li><li>代码使用等宽字体，表格数值使用等宽数字并右对齐；不要仅通过字号或颜色表达状态。</li></ul></div>
           <div class="demo"><p class="demo__label">形状与层级</p><ul class="spacing-guidelines"><li>圆角使用 --radius-sm/md/lg/xl（4/6/8/12px）；控件一般使用 md，卡片使用 lg。</li><li>卡片以 1px 边框区分层级，可使用轻微内高光；菜单、弹窗等浮层使用阴影表达悬浮。</li><li>控件小、中、大高度为 28、32、36px；触屏场景应提供足够的点击区域。</li></ul></div>
           <div class="demo"><p class="demo__label">响应式与动效</p><ul class="spacing-guidelines"><li>宽度不超过 960px 时侧栏变为抽屉，表单和示例网格变为单列，页面水平边距为 16px。</li><li>宽度不超过 640px 时统计区单列，标签和步骤可横向滚动；表格保留可键盘操作的横向滚动容器，并提示可横向查看内容。</li><li>常规反馈使用 100ms 或 150ms 及统一缓动；遵循系统减少动态效果设置，避免依赖动效传达信息。</li></ul></div>
           <div class="demo"><p class="demo__label">无障碍与文案</p><ul class="spacing-guidelines"><li>所有操作提供可访问名称、清晰焦点及键盘操作；页面切换后焦点移到新页面标题，主题切换应通报选中状态并在关闭后恢复焦点。图标仅作装饰时隐藏于辅助技术。</li><li>表单使用真实标签，错误说明原因与处理方式并关联输入框；加载、空态、错误状态提供明确反馈。</li><li>确认操作说明后果，时间和数字使用一致格式；内容变化时避免只依赖颜色或动画。</li></ul></div>
           <div class="demo"><p class="demo__label">页面组合</p><ul class="spacing-guidelines"><li>页面由标题与操作区、筛选或统计区、内容区组成；同级内容区块间距为 24px，四项统计优先均分排列。</li><li>每页优先突出一个主要操作，表格行操作使用次级或文字按钮；表单项之间使用 16px 间距。</li><li>页面需覆盖加载、空数据、错误及窄屏状态；示例内容接入业务前应替换并验证。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="palettes" aria-labelledby="palettes-title">
+        <div class="doc-section__head">
+          <h2 class="doc-section__title" id="palettes-title">主题配色</h2>
+          <p class="doc-section__desc">保留植物橙作为默认品牌色。以下两套灵感来自低饱和度三色组合：主色用于操作，辅色用于分组和数据系列，浅色只用作辅助背景。可在此页或右上角外观菜单切换，深浅模式独立设置并自动记忆。</p>
+        </div>
+        <div class="palette-cards"><article class="palette-card"><h3>雾蓝淡紫</h3><p>冷静、清晰。适合 GIS、数据分析及研究工具。</p><div class="palette-card__row"><div class="palette-card__sample"><span style="--chip:var(--sample-mist-primary)" aria-hidden="true"></span><strong>深蓝</strong><code>#4B74B0</code></div><div class="palette-card__sample"><span style="--chip:var(--sample-mist-secondary)" aria-hidden="true"></span><strong>雾蓝</strong><code>#9DC3E0</code></div><div class="palette-card__sample"><span style="--chip:var(--sample-mist-support)" aria-hidden="true"></span><strong>淡紫</strong><code>#9C8FBD</code></div></div><button class="btn btn--secondary" type="button" data-accent-option="mist" aria-label="应用雾蓝淡紫配色"><span class="palette-card__apply">应用此配色</span><span class="palette-card__selected">已应用</span></button></article><article class="palette-card"><h3>深蓝淡杏</h3><p>柔和但不松散。适合个人效率与生活管理。</p><div class="palette-card__row"><div class="palette-card__sample"><span style="--chip:var(--sample-apricot-primary)" aria-hidden="true"></span><strong>深蓝</strong><code>#4B74B0</code></div><div class="palette-card__sample"><span style="--chip:var(--sample-apricot-secondary)" aria-hidden="true"></span><strong>浅灰</strong><code>#D0D2D5</code></div><div class="palette-card__sample"><span style="--chip:var(--sample-apricot-support)" aria-hidden="true"></span><strong>淡杏</strong><code>#F7DCBD</code></div></div><button class="btn btn--secondary" type="button" data-accent-option="apricot" aria-label="应用深蓝淡杏配色"><span class="palette-card__apply">应用此配色</span><span class="palette-card__selected">已应用</span></button></article></div>
+        <div class="palette-example">
+          <div class="palette-example__head"><h3>当前配色 · 数据展示</h3><span>示例数据</span></div>
+          <div class="palette-example__summary"><span class="palette-example__tag">资源组 A</span><span class="palette-example__tag palette-example__tag--support">资源组 B</span><span class="badge badge--success">已同步</span><span class="badge badge--warning">待检查</span></div>
+          <ul class="palette-series" aria-label="三类资源数量">
+            <li><span>影像数据</span><span class="palette-series__track" aria-hidden="true"><span class="palette-series__bar" style="--value:84%"></span></span><span>42</span></li>
+            <li><span>矢量数据</span><span class="palette-series__track" aria-hidden="true"><span class="palette-series__bar palette-series__bar--second" style="--value:56%"></span></span><span>28</span></li>
+            <li><span>三维数据</span><span class="palette-series__track" aria-hidden="true"><span class="palette-series__bar palette-series__bar--third" style="--value:34%"></span></span><span>17</span></li>
+          </ul>
+          <p class="motion-demo__hint">图表使用适配深浅背景的 series-1/2/3，而不是直接使用浅色色卡；状态始终沿用语义色，数字与名称提供非颜色信息。</p>
         </div>
       </section>
 
@@ -2112,6 +2138,7 @@
   </div>
   <nav class="palette__list" aria-label="跳转到区块">
     <a class="menu__item menu__item--start" href="#foundations" data-palette-item><span class="icon icon-i-layers" aria-hidden="true"></span>基础规范</a>
+    <a class="menu__item menu__item--start" href="#palettes" data-palette-item><span class="icon icon-i-sliders" aria-hidden="true"></span>主题配色</a>
     <a class="menu__item menu__item--start" href="#interaction-design" data-palette-item><span class="icon icon-i-cursor" aria-hidden="true"></span>交互与动效</a>
     <a class="menu__item menu__item--start" href="#spacing" data-palette-item><span class="icon icon-i-sliders" aria-hidden="true"></span>间距</a>
     <a class="menu__item menu__item--start" href="#buttons" data-palette-item><span class="icon icon-i-button" aria-hidden="true"></span>按钮</a>
@@ -2220,6 +2247,13 @@ Use this skill when the user asks for the Gear Design style or wants work on a p
 - Use restrained motion for state changes: the reference uses 100 ms for immediate feedback, 150 ms for state changes, and approximately 160–180 ms for notification and drawer entry. Respect reduced-motion preferences and do not rely on animation to convey meaning.
 - Reflow layouts and actions for narrow screens. If a table must scroll horizontally, offer a visible cue and keep the scroll region accessible to keyboard users. Verify content at the actual target breakpoints.
 
+## Optional palette families
+
+- Keep the default plant orange unless the product explicitly chooses another palette. Light/dark appearance is independent of palette (orange, green, blue, mist, apricot). Persist the user's selection and preserve keyboard focus.
+- Mist (deep blue #4B74B0, mist blue #9DC3E0, muted violet #9C8FBD) suits GIS and research; Apricot (deep blue #4B74B0, light gray #D0D2D5, pale apricot #F7DCBD) suits personal productivity. The swatches are inspiration colors, not direct button or text colors.
+- Use accent scale/brand/brand-solid/on-brand for actions, palette-secondary/palette-support only for tinted backgrounds or other supportive elements. Use series-1/2/3 for data categories, with labels and numerical values; their deep/light variants contrast with neutral surfaces. Keep success, warning, danger, and focus semantic and independent of category colors.
+- Verify normal text and button labels at 4.5:1 or better (WCAG AA); informative marks and focus indicators at 3:1 or better against adjacent surfaces. Do not put white text on pastel swatches. The reference supplies the palettes, preview and token overrides in css/palettes.css.
+
 ## Application sidebar patterns
 
 - Choose one standard navigation column for shallow pages (240–280px); choose a resource tree for hierarchical projects/categories; choose a two-level workbench for independent modules (48px icon rail + 200–264px contextual panel). Do not use two rails for a simple page.
@@ -2236,7 +2270,7 @@ When working in the original zero-build Gear Design project, `index.html` contai
 
 Run the target project's relevant checks. In the reference project, run `python tests/check_project.py` when Python and Node are available; this checks static integrity and JavaScript syntax, not visual or accessibility conformance. Where browser access is available, inspect the changed pages at desktop and narrow widths, exercise key interactions and keyboard focus, and check light/dark contrast. Report any checks that could not be performed and distinguish examples from implemented product functionality.
 </script>
-<script src="js/theme.js"></script>
+<script src="js/theme.js?v=20261224-palettes"></script>
 <script src="js/navigation.js"></script>
 <script src="js/overlays.js"></script>
 <script src="js/form-controls.js"></script>

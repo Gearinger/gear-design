@@ -30,6 +30,13 @@ Use this skill when the user asks for the Gear Design style or wants work on a p
 - Use restrained motion for state changes: the reference uses 100 ms for immediate feedback, 150 ms for state changes, and approximately 160–180 ms for notification and drawer entry. Respect reduced-motion preferences and do not rely on animation to convey meaning.
 - Reflow layouts and actions for narrow screens. If a table must scroll horizontally, offer a visible cue and keep the scroll region accessible to keyboard users. Verify content at the actual target breakpoints.
 
+## Optional palette families
+
+- Keep the default plant orange unless the product explicitly chooses another palette. Light/dark appearance is independent of palette (orange, green, blue, mist, apricot). Persist the user's selection and preserve keyboard focus.
+- Mist (deep blue #4B74B0, mist blue #9DC3E0, muted violet #9C8FBD) suits GIS and research; Apricot (deep blue #4B74B0, light gray #D0D2D5, pale apricot #F7DCBD) suits personal productivity. The swatches are inspiration colors, not direct button or text colors.
+- Use accent scale/brand/brand-solid/on-brand for actions, palette-secondary/palette-support only for tinted backgrounds or other supportive elements. Use series-1/2/3 for data categories, with labels and numerical values; their deep/light variants contrast with neutral surfaces. Keep success, warning, danger, and focus semantic and independent of category colors.
+- Verify normal text and button labels at 4.5:1 or better (WCAG AA); informative marks and focus indicators at 3:1 or better against adjacent surfaces. Do not put white text on pastel swatches. The reference supplies the palettes, preview and token overrides in css/palettes.css.
+
 ## Application sidebar patterns
 
 - Choose one standard navigation column for shallow pages (240–280px); choose a resource tree for hierarchical projects/categories; choose a two-level workbench for independent modules (48px icon rail + 200–264px contextual panel). Do not use two rails for a simple page.

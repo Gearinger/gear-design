@@ -27,7 +27,7 @@ class Page(HTMLParser):
         for name in ('src', 'href'):
             value = attrs.get(name, '')
             if value.startswith(('css/', 'js/')):
-                self.resources.append(value)
+                self.resources.append(value.split("?", 1)[0].split("#", 1)[0])
 
 page = Page()
 page.feed((ROOT / 'index.html').read_text(encoding='utf-8'))

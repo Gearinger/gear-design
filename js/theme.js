@@ -1,14 +1,14 @@
 
-  // 主题：浅色 / 深色 / 跟随系统；主色：橙 / 绿 / 蓝
+  // 主题：浅色 / 深色 / 跟随系统；主色：橙 / 绿 / 蓝 / 雾蓝淡紫 / 深蓝淡杏
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const themeMenu = document.querySelector('.theme-menu');
   const themeButtons = [...themeMenu.querySelectorAll('[data-theme-option]')];
-  const accentButtons = [...themeMenu.querySelectorAll('[data-accent-option]')];
+  const accentButtons = [...document.querySelectorAll('[data-accent-option]')];
   const accentText = document.getElementById('accent-text');
   const THEME_KEY = 'gear-theme';
   const ACCENT_KEY = 'gear-accent';
-  const ACCENT_NAMES = { orange: '植物橙', green: '叶绿', blue: '湖蓝' };
+  const ACCENT_NAMES = { orange: '植物橙', green: '叶绿', blue: '湖蓝', mist: '雾蓝淡紫', apricot: '深蓝淡杏' };
 
   function applyTheme(mode) {
     root.dataset.theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
@@ -56,8 +56,10 @@
       accentName = btn.dataset.accentOption;
       savePreference(ACCENT_KEY, accentName);
       applyAccent(accentName);
-      themeMenu.open = false;
-      themeMenu.querySelector('summary').focus();
+      if (themeMenu.contains(btn)) {
+        themeMenu.open = false;
+        themeMenu.querySelector('summary').focus();
+      }
     });
   });
 
